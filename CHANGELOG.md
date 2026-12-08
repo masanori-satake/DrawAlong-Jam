@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.0.2] - 2026-12-08
+
+### English
+
+- ID badges now sit on the element itself. Edge paths carry both
+  endpoint ids and come first in the SVG, so badges were landing on
+  the incoming arrow instead of the called element.
+
+### 日本語
+
+- IDバッジが要素そのものに付くよう直しました。矢印の線にも両端の
+  IDが含まれ、SVG内では線が先に現れるため、バッジが呼び出された
+  側ではなく矢印に付いていました。
+
 ## [1.0.1] - 2026-12-08
 
 ### English

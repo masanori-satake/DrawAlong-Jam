@@ -102,15 +102,25 @@ function placeBadges(board: BoardInfo, canvas: HTMLElement): void {
   if (!svg) return;
   const canvasRect = canvas.getBoundingClientRect();
   for (const element of board.elements) {
-    const candidates = svg.querySelectorAll<SVGGraphicsElement>(
-      `[id*="${CSS.escape(element.nodeId)}"]`,
-    );
+    // Edge paths also carry both endpoint ids (L_N13_N14_0) and come
+    // before nodes in the DOM, so match node groups first and never
+    // badge an edge.
+    const id = CSS.escape(element.nodeId);
+    const selectors = [
+      `g.node[id*="-${id}-"]`,
+      `g.node[id$="-${id}"]`,
+      `g[id*="-${id}-"]`,
+      `[id="${id}"]`,
+    ];
     let target: SVGGraphicsElement | null = null;
-    for (const c of candidates) {
-      if (c.getBoundingClientRect().width > 0) {
-        target = c;
-        break;
+    for (const selector of selectors) {
+      for (const c of svg.querySelectorAll<SVGGraphicsElement>(selector)) {
+        if (c.getBoundingClientRect().width > 0) {
+          target = c;
+          break;
+        }
       }
+      if (target) break;
     }
     if (!target) continue;
     const r = target.getBoundingClientRect();
