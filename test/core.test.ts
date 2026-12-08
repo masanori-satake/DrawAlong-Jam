@@ -1,0 +1,160 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  allocateElements,
+  allBoardsMarkdown,
+  boardMarkdown,
+  Board,
+  mermaidCopyText,
+  nextBoardLetter,
+  parseElementId,
+  pushHistory,
+  restoreHistory,
+  validateRequest,
+} from '../src/core';
+
+test('board letters go A..Z, AA..ZZ, then back to A', () => {
+  assert.equal(nextBoardLetter(null), 'A');
+  assert.equal(nextBoardLetter('A'), 'B');
+  assert.equal(nextBoardLetter('Y'), 'Z');
+  assert.equal(nextBoardLetter('Z'), 'AA');
+  assert.equal(nextBoardLetter('AZ'), 'BA');
+  assert.equal(nextBoardLetter('ZZ'), 'A');
+});
+
+test('parseElementId', () => {
+  assert.deepEqual(parseElementId('[B3]'), { letter: 'B', n: 3 });
+  assert.deepEqual(parseElementId('[AA12]'), { letter: 'AA', n: 12 });
+  assert.equal(parseElementId('B3'), null);
+  assert.equal(parseElementId('[b3]'), null);
+});
+
+test('allocation keeps declared IDs and never reuses numbers', () => {
+  const first = allocateElements(
+    'B',
+    1,
+    [
+      { nodeId: 'User', name: 'User' },
+      { nodeId: 'Order', name: 'Order' },
+    ],
+    [],
+  );
+  assert.deepEqual(
+    first.elements.map((e) => e.id),
+    ['[B1]', '[B2]'],
+  );
+  assert.equal(first.nextNumber, 3);
+  // Redraw: User stays, Order is gone, Payment is new.
+  const second = allocateElements(
+    'B',
+    first.nextNumber,
+    [
+      { nodeId: 'User', name: 'User', keepId: '[B1]' },
+      { nodeId: 'Payment', name: 'Payment' },
+    ],
+    first.elements,
+  );
+  assert.deepEqual(
+    second.elements.map((e) => e.id),
+    ['[B1]', '[B3]'],
+  );
+  assert.deepEqual(second.warnings, []);
+});
+
+test('allocation warns on foreign or duplicate keepId', () => {
+  const alloc = allocateElements(
+    'B',
+    5,
+    [
+      { nodeId: 'X', name: 'X', keepId: '[C1]' },
+      { nodeId: 'Y', name: 'Y', keepId: '[B2]' },
+      { nodeId: 'Y', name: 'Y again', keepId: '[B2]' },
+    ],
+    [{ id: '[B2]', nodeId: 'Y', name: 'Y' }],
+  );
+  assert.ok(alloc.warnings.some((w) => w.includes('[C1]')));
+  assert.ok(alloc.warnings.some((w) => w.includes('duplicate')));
+  const ids = alloc.elements.map((e) => e.id);
+  assert.equal(new Set(ids).size, ids.length);
+});
+
+test('validation catches header mismatch and missing nodes', () => {
+  const warnings = validateRequest(
+    {
+      action: 'create',
+      title: 't',
+      description: '',
+      diagramType: 'class',
+      mermaid: 'sequenceDiagram\n  A->>B: hi',
+      elements: [{ nodeId: 'Missing', name: 'Missing' }],
+      correspondence: [{ from: '[A1]', to: '[A9]', kind: 'split' }],
+    },
+    null,
+    [{ id: '[A1]', nodeId: 'Missing', name: 'Missing' }],
+  );
+  assert.ok(warnings.some((w) => w.includes('diagramType')));
+  assert.ok(warnings.some((w) => w.includes('not found')));
+  assert.ok(warnings.some((w) => w.includes('correspondence to')));
+});
+
+function sampleBoard(): Board {
+  return {
+    letter: 'B',
+    title: 'Orders',
+    description: 'How orders flow.',
+    diagramType: 'class',
+    mermaid: 'classDiagram\n  class User\n  class Order',
+    elements: [
+      { id: '[B1]', nodeId: 'User', name: 'User' },
+      { id: '[B2]', nodeId: 'Order', name: 'Order' },
+    ],
+    nextNumber: 3,
+    createdAt: '2026-12-08T00:00:00Z',
+    updatedAt: '2026-12-08T00:00:00Z',
+    history: [],
+  };
+}
+
+test('copy text without IDs is a plain mermaid fence', () => {
+  const text = mermaidCopyText(sampleBoard(), false);
+  assert.equal(
+    text,
+    '```mermaid\nclassDiagram\n  class User\n  class Order\n```\n',
+  );
+  assert.ok(!text.includes('[B1]'));
+});
+
+test('copy text with IDs lists them as comments', () => {
+  const text = mermaidCopyText(sampleBoard(), true);
+  assert.ok(text.includes('%% [B1] User'));
+  assert.ok(text.includes('%% [B2] Order'));
+});
+
+test('board markdown with and without IDs', () => {
+  const plain = boardMarkdown(sampleBoard(), false);
+  assert.ok(plain.startsWith('# Orders\n'));
+  assert.ok(plain.includes('How orders flow.'));
+  assert.ok(!plain.includes('[B1]'));
+  const withIds = boardMarkdown(sampleBoard(), true);
+  assert.ok(withIds.includes('- [B1] User'));
+});
+
+test('all boards markdown keeps creation order', () => {
+  const a = { ...sampleBoard(), letter: 'A', title: 'First' };
+  const b = { ...sampleBoard(), title: 'Second' };
+  const text = allBoardsMarkdown([a, b], false);
+  assert.ok(text.indexOf('## First') < text.indexOf('## Second'));
+});
+
+test('history is capped and restore is undoable', () => {
+  let board = sampleBoard();
+  for (let i = 0; i < 15; i++) {
+    board = { ...board, title: `v${i}`, history: pushHistory(board) };
+  }
+  assert.equal(board.history.length, 10);
+  const restored = restoreHistory(board, 0);
+  assert.ok(restored);
+  assert.equal(restored.title, board.history[0].title);
+  assert.equal(restored.history[0].title, board.title);
+  assert.equal(restoreHistory(board, 99), null);
+});

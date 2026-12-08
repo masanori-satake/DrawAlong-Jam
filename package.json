@@ -2,7 +2,7 @@
   "name": "drawalong-jam",
   "displayName": "DrawAlong-Jam",
   "description": "Draw diagrams with your AI agent on shared whiteboards, and point at elements by short IDs like [B3].",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "publisher": "masanori-satake",
   "license": "MIT",
   "icon": "icon.png",
@@ -79,7 +79,7 @@
     "check-readme-anchors": "node scripts/check-readme-anchors.js"
   },
   "dependencies": {
-    "mermaid": "^11.0.0"
+    "mermaid": "^12.4.1"
   },
   "devDependencies": {
     "@types/node": "^20.11.0",

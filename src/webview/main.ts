@@ -1,1 +1,273 @@
-export {};
+import mermaid from 'mermaid';
+
+declare function acquireVsCodeApi(): { postMessage(msg: unknown): void };
+const vscode = acquireVsCodeApi();
+
+interface ElementInfo {
+  id: string;
+  nodeId: string;
+  name: string;
+}
+interface BoardInfo {
+  letter: string;
+  title: string;
+  description: string;
+  diagramType: string;
+  mermaid: string;
+  elements: ElementInfo[];
+  history: { title: string; updatedAt: string }[];
+}
+
+let boards: BoardInfo[] = [];
+let selected: string | null = null;
+let includeIds = false;
+let zoom = 1;
+let ja = false;
+let lastGoodSvg = '';
+let renderSeq = 0;
+
+const t = (en: string, jaText: string) => (ja ? jaText : en);
+
+function el<K extends keyof HTMLElementTagNameMap>(
+  tag: K,
+  text?: string,
+): HTMLElementTagNameMap[K] {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+function button(label: string, onClick: () => void): HTMLButtonElement {
+  const b = el('button', label);
+  b.addEventListener('click', onClick);
+  return b;
+}
+
+async function renderDiagram(
+  board: BoardInfo,
+  canvas: HTMLElement,
+  errorBox: HTMLElement,
+): Promise<void> {
+  const seq = ++renderSeq;
+  const dark = document.body.classList.contains('vscode-dark');
+  mermaid.initialize({
+    startOnLoad: false,
+    theme: dark ? 'dark' : 'default',
+    securityLevel: 'strict',
+  });
+  try {
+    const { svg } = await mermaid.render(
+      `drawalong-${board.letter}-${seq}`,
+      board.mermaid,
+    );
+    if (seq !== renderSeq) return;
+    lastGoodSvg = svg;
+    canvas.innerHTML = svg;
+    errorBox.textContent = '';
+    placeBadges(board, canvas);
+  } catch (err) {
+    if (seq !== renderSeq) return;
+    // Keep the previous board on screen; only show the error.
+    if (lastGoodSvg && !canvas.querySelector('svg')) {
+      canvas.innerHTML = lastGoodSvg;
+    }
+    errorBox.textContent =
+      t('Could not draw this diagram: ', '図を描けませんでした: ') +
+      String(err instanceof Error ? err.message : err);
+  }
+}
+
+/** Overlay ID badges on SVG elements whose ids mention the nodeId.
+ * Mermaid's id scheme differs per diagram kind, so this is best-effort;
+ * the element list below the diagram always carries every ID. */
+function placeBadges(board: BoardInfo, canvas: HTMLElement): void {
+  const svg = canvas.querySelector('svg');
+  if (!svg) return;
+  const canvasRect = canvas.getBoundingClientRect();
+  for (const element of board.elements) {
+    const candidates = svg.querySelectorAll<SVGGraphicsElement>(
+      `[id*="${CSS.escape(element.nodeId)}"]`,
+    );
+    let target: SVGGraphicsElement | null = null;
+    for (const c of candidates) {
+      if (c.getBoundingClientRect().width > 0) {
+        target = c;
+        break;
+      }
+    }
+    if (!target) continue;
+    const r = target.getBoundingClientRect();
+    const badge = el('span', element.id);
+    badge.className = 'badge';
+    badge.style.left = `${(r.left + r.width / 2 - canvasRect.left) / zoom}px`;
+    badge.style.top = `${(r.top - canvasRect.top) / zoom}px`;
+    canvas.appendChild(badge);
+  }
+}
+
+function draw(): void {
+  const app = document.getElementById('app');
+  if (!app) return;
+  app.innerHTML = '';
+  if (boards.length === 0) {
+    app.appendChild(
+      el(
+        'p',
+        t(
+          'No boards yet. Ask your agent to draw one, for example: "Explain this code, and show me a class diagram."',
+          'まだ板がありません。エージェントに図を頼んでみてください。たとえば「このコードを説明して。クラス図も見せて」。',
+        ),
+      ),
+    );
+    return;
+  }
+  if (!selected || !boards.some((b) => b.letter === selected)) {
+    selected = boards[boards.length - 1].letter;
+  }
+  const board = boards.find((b) => b.letter === selected) as BoardInfo;
+
+  const list = el('div');
+  list.className = 'boards';
+  for (const b of boards) {
+    const btn = button(`${b.letter}: ${b.title}`, () => {
+      selected = b.letter;
+      zoom = 1;
+      draw();
+    });
+    if (b.letter === selected) btn.className = 'active';
+    list.appendChild(btn);
+  }
+  app.appendChild(list);
+
+  app.appendChild(el('h2', `${board.letter}: ${board.title}`));
+  if (board.description) {
+    const desc = el('p', board.description);
+    desc.className = 'desc';
+    app.appendChild(desc);
+  }
+
+  const errorBox = el('div');
+  errorBox.className = 'error';
+  app.appendChild(errorBox);
+
+  const stage = el('div');
+  stage.className = 'stage';
+  const canvas = el('div');
+  canvas.className = 'canvas';
+  canvas.style.transform = `scale(${zoom})`;
+  stage.appendChild(canvas);
+  app.appendChild(stage);
+  void renderDiagram(board, canvas, errorBox);
+
+  const toolbar = el('div');
+  toolbar.className = 'toolbar';
+  const send = (type: string) =>
+    vscode.postMessage({ type, letter: board.letter, includeIds });
+  toolbar.appendChild(
+    button(t('Copy Mermaid', 'Mermaid をコピー'), () => send('copyMermaid')),
+  );
+  toolbar.appendChild(
+    button(t('Copy Markdown', 'Markdown をコピー'), () =>
+      send('copyMarkdown'),
+    ),
+  );
+  toolbar.appendChild(
+    button(t('Open as Markdown', 'Markdown として開く'), () =>
+      send('openMarkdown'),
+    ),
+  );
+  toolbar.appendChild(
+    button(t('Open all boards', '全部をまとめて開く'), () =>
+      send('openAll'),
+    ),
+  );
+  toolbar.appendChild(
+    button('−', () => {
+      zoom = Math.max(0.2, zoom / 1.2);
+      draw();
+    }),
+  );
+  toolbar.appendChild(
+    button('＋', () => {
+      zoom = Math.min(4, zoom * 1.2);
+      draw();
+    }),
+  );
+  toolbar.appendChild(
+    button(t('Fit', '全体表示'), () => {
+      const svg = canvas.querySelector('svg');
+      if (svg) {
+        const w = svg.getBoundingClientRect().width / zoom;
+        zoom = Math.min(1, (stage.clientWidth - 16) / Math.max(w, 1));
+      } else {
+        zoom = 1;
+      }
+      draw();
+    }),
+  );
+  const label = el('label');
+  const checkbox = el('input');
+  checkbox.type = 'checkbox';
+  checkbox.checked = includeIds;
+  checkbox.addEventListener('change', () => {
+    includeIds = checkbox.checked;
+  });
+  label.appendChild(checkbox);
+  label.appendChild(
+    document.createTextNode(t('Include IDs', 'ID を含める')),
+  );
+  toolbar.appendChild(label);
+  app.appendChild(toolbar);
+
+  const manage = el('div');
+  manage.className = 'toolbar';
+  manage.appendChild(button(t('Rename', '名前変更'), () => send('rename')));
+  manage.appendChild(button(t('Delete', '削除'), () => send('delete')));
+  if (board.history.length > 0) {
+    const select = el('select');
+    board.history.forEach((h, i) => {
+      const opt = el(
+        'option',
+        `${h.updatedAt.slice(0, 16).replace('T', ' ')} ${h.title}`,
+      );
+      opt.value = String(i);
+      select.appendChild(opt);
+    });
+    manage.appendChild(select);
+    manage.appendChild(
+      button(t('Restore', 'この版に戻す'), () =>
+        vscode.postMessage({
+          type: 'restore',
+          letter: board.letter,
+          index: Number(select.value),
+        }),
+      ),
+    );
+  }
+  app.appendChild(manage);
+
+  if (board.elements.length > 0) {
+    const ul = el('ul');
+    ul.className = 'elements';
+    for (const element of board.elements) {
+      const li = el('li');
+      const badge = el('span', element.id);
+      badge.className = 'eid';
+      li.appendChild(badge);
+      li.appendChild(document.createTextNode(element.name));
+      ul.appendChild(li);
+    }
+    app.appendChild(ul);
+  }
+}
+
+window.addEventListener('message', (event) => {
+  const msg = event.data as { type: string; ja: boolean; boards: BoardInfo[] };
+  if (msg.type === 'state') {
+    ja = msg.ja;
+    boards = msg.boards;
+    draw();
+  }
+});
+
+vscode.postMessage({ type: 'ready' });

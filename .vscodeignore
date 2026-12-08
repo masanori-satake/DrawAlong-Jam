@@ -45,3 +45,5 @@ AGENTS.md
 .kilo/**
 .kiro/**
 .codiumai.toml
+.markdownlint.json
+package-lock.json
