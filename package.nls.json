@@ -1,4 +1,5 @@
 {
+  "extension.description": "Draw diagrams with your AI agent on shared whiteboards, and point at elements by short IDs like [B3].",
   "cmd.openPanel": "Open DrawAlong Panel",
   "cmd.installSkills": "Install Bundled Skill (Personal Folders)",
   "cmd.updateSkills": "Update Bundled Skill",

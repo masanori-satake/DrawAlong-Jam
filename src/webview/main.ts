@@ -160,14 +160,6 @@ function draw(): void {
         ),
       ),
     );
-    const emptyBar = el('div');
-    emptyBar.className = 'toolbar';
-    emptyBar.appendChild(
-      button(t('Update skill', 'スキルを更新'), () =>
-        vscode.postMessage({ type: 'updateSkills' }),
-      ),
-    );
-    app.appendChild(emptyBar);
     return;
   }
   if (!selected || !boards.some((b) => b.letter === selected)) {
@@ -326,9 +318,9 @@ function draw(): void {
   toolbar.appendChild(label);
   top.appendChild(toolbar);
 
-  const manage = el('div');
-  manage.className = 'toolbar';
   if (board.history.length > 0) {
+    const manage = el('div');
+    manage.className = 'toolbar';
     const select = el('select');
     board.history.forEach((h, i) => {
       const opt = el(
@@ -348,13 +340,8 @@ function draw(): void {
         }),
       ),
     );
+    top.appendChild(manage);
   }
-  manage.appendChild(
-    button(t('Update skill', 'スキルを更新'), () =>
-      vscode.postMessage({ type: 'updateSkills' }),
-    ),
-  );
-  top.appendChild(manage);
 
   const divider = el('div');
   divider.className = 'divider';

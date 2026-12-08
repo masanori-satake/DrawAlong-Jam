@@ -1,5 +1,22 @@
 # Changelog
 
+## [1.1.3] - 2026-12-08
+
+### English
+
+- The "Update skill" button moved from inside the panel to the
+  left end of the view title bar, matching the other Jam
+  extensions.
+- The extension description is now localized, so Japanese VS Code
+  shows it in Japanese. Search keywords were added too.
+
+### 日本語
+
+- 「スキルを更新」ボタンをパネル内からビュータイトルバーの左端へ
+  移しました。他のJam拡張と同じ位置です。
+- 拡張機能の説明文を日本語化しました。日本語のVS Codeでは
+  日本語で表示されます。検索用キーワードも追加しました。
+
 ## [1.1.2] - 2026-12-08
 
 ### English
