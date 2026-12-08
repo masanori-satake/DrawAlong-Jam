@@ -250,7 +250,7 @@ function draw(): void {
     button(t('Copy (Mermaid)', 'コピー(Mermaid)'), () => send('copyMermaid')),
   );
   toolbar.appendChild(
-    button(t('Copy', 'コピー'), () =>
+    button(t('Copy (Markdown)', 'コピー(Markdown)'), () =>
       send('copyMarkdown'),
     ),
   );

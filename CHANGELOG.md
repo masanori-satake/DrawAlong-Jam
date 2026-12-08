@@ -7,7 +7,7 @@
 - With "Include IDs" on, IDs now appear inside the diagram labels
   themselves (flowchart, class, sequence, state), not only as
   comment lines and the list below. ER entities keep the list.
-- Button labels shortened: Copy (Mermaid) / Copy /
+- Button labels shortened: Copy (Mermaid) / Copy (Markdown) /
   Open Markdown (single) / Open Markdown (all).
 
 ### 日本語
@@ -15,7 +15,7 @@
 - 「IDを含める」を入れると、図の中のラベル自体にIDが入るよう
   なりました（フローチャート・クラス図・シーケンス図・状態遷移図）。
   コメント行と下の列挙だけではなくなります。ER図は列挙のままです。
-- ボタンのラベルを短くしました: コピー(Mermaid)／コピー／
+- ボタンのラベルを短くしました: コピー(Mermaid)／コピー(Markdown)／
   Markdownを開く(単一)／Markdownを開く(統合)。
 - 日本語の表現を「板」から「ボード」に統一しました。
 
