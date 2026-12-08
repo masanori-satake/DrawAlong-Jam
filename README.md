@@ -1,6 +1,6 @@
 # DrawAlong-Jam
 
-[![Version](https://img.shields.io/badge/version-v0.1.0-blue.svg)](package.json)
+[![Version](https://img.shields.io/badge/version-v1.0.0-blue.svg)](package.json)
 [![Visual Studio Marketplace](https://vsmarketplacebadges.dev/version/masanori-satake.drawalong-jam.svg?label=Marketplace&color=blue)](https://marketplace.visualstudio.com/items?itemName=masanori-satake.drawalong-jam)
 [![Open VSX](https://img.shields.io/open-vsx/v/masanori-satake/drawalong-jam?label=Open%20VSX)](https://open-vsx.org/extension/masanori-satake/drawalong-jam)
 [![GitHub release (latest by date)](https://img.shields.io/github/v/release/masanori-satake/DrawAlong-Jam)](https://github.com/masanori-satake/DrawAlong-Jam/releases)
@@ -18,7 +18,7 @@
 
 Words alone are a slow way to explain code. "The class in the middle, the one that talks to the database…" — and if the agent guesses wrong, you start over. A picture in the middle makes the talk faster: the agent shows a diagram next to its words, and you can say "[B3], tell me more about this one."
 
-Current version: **v0.1.0**
+Current version: **v1.0.0**
 
 ---
 
@@ -141,7 +141,7 @@ MIT. See [LICENSE](LICENSE).
 
 言葉だけでコードを説明するのは、思ったより時間がかかります。「真ん中にある、データベースと話しているクラス……」と伝えて、相手が取り違えたら、また最初からです。間に図があると話は速くなります。エージェントは言葉と一緒に図を見せ、あなたは「[B3] をもう少し詳しく教えて」と聞けます。
 
-現在のバージョン: **v0.1.0**
+現在のバージョン: **v1.0.0**
 
 ---
 
