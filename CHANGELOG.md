@@ -1,5 +1,21 @@
 # Changelog
 
+## [1.1.0] - 2026-12-08
+
+### English
+
+- New diagram kind: architecture (`architecture-beta`), for a
+  whole-project overview — groups for the big parts, services
+  inside them. Six kinds in total. IDs go into service labels
+  when sharing with IDs.
+
+### 日本語
+
+- 図の種類にアーキテクチャ図（`architecture-beta`）を追加しました。
+  プロジェクト全体の俯瞰用で、大きなまとまりをグループ、中の部品を
+  サービスとして描きます。これで6種類です。IDを含めて共有すると、
+  サービスのラベルにIDが入ります。
+
 ## [1.0.8] - 2026-12-08
 
 ### English

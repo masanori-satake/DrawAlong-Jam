@@ -6,7 +6,8 @@ export type DiagramType =
   | 'sequence'
   | 'state'
   | 'er'
-  | 'flowchart';
+  | 'flowchart'
+  | 'architecture';
 
 export const DIAGRAM_HEADERS: Record<DiagramType, string[]> = {
   class: ['classDiagram'],
@@ -14,6 +15,7 @@ export const DIAGRAM_HEADERS: Record<DiagramType, string[]> = {
   state: ['stateDiagram-v2', 'stateDiagram'],
   er: ['erDiagram'],
   flowchart: ['flowchart', 'graph'],
+  architecture: ['architecture-beta'],
 };
 
 export interface BoardElement {
@@ -251,6 +253,12 @@ function injectIdsIntoLabels(board: BoardSnapshot): string {
           break;
         }
       }
+    } else if (board.diagramType === 'architecture') {
+      const re = new RegExp(
+        `((?:service|group|junction)\\s+${node}\\([^)]*\\)\\[)`,
+        'm',
+      );
+      src = src.replace(re, `$1${tag}`);
     } else if (board.diagramType === 'class') {
       const labelled = new RegExp(
         `(class\\s+${node}\\s*\\[")`,

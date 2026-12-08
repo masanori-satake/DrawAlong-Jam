@@ -41,7 +41,7 @@ Current version: **v1.0.0**
 <a id="en-key-features"></a>
 ### 💡 Key Features
 
-- **Five kinds of diagrams** — class, sequence, state, ER, and flowchart diagrams, drawn with [Mermaid](https://mermaid.js.org/).
+- **Six kinds of diagrams** — class, sequence, state, ER, flowchart, and architecture diagrams (for a whole-project overview), drawn with [Mermaid](https://mermaid.js.org/).
 - **Many whiteboards** — keep an overview on one board and a closer look on another. The agent can update any board you name.
 - **Short IDs on every element** — each class, step, or table gets an ID like `[B3]`: the board's letter plus a number. Use the ID in chat and the agent knows exactly which part you mean.
 - **IDs stay put** — when the agent redraws a board, parts that stay keep their IDs. New parts get new numbers from the extension, so IDs never collide.
@@ -164,7 +164,7 @@ MIT. See [LICENSE](LICENSE).
 <a id="ja-key-features"></a>
 ### 💡 主な機能
 
-- **図は5種類** — クラス図、シーケンス図、状態遷移図、ER 図、フローチャート。[Mermaid](https://mermaid.js.org/) で描きます。
+- **図は6種類** — クラス図、シーケンス図、状態遷移図、ER 図、フローチャート、アーキテクチャ図（プロジェクト全体の俯瞰用）。[Mermaid](https://mermaid.js.org/) で描きます。
 - **ボードは複数** — 全体図のボードと、詳しく見た部分のボードを分けられます。エージェントは、指定されたボードだけを更新します。
 - **要素ごとに短い ID** — クラスや手順、テーブルごとに `[B3]` のような ID が付きます。ボードの文字と番号の組み合わせです。チャットで ID を使えば、どの部分か一言で伝わります。
 - **ID は変わりません** — エージェントがボードを描き直しても、残った要素の ID はそのままです。新しい要素の番号は拡張が払い出すので、ID がぶつかることはありません。
