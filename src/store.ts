@@ -13,6 +13,7 @@ import {
   nextBoardLetter,
   pushHistory,
   validateRequest,
+  validateRequestShape,
 } from './core';
 
 interface LedgerEntry {
@@ -90,8 +91,20 @@ export class BoardStore {
     const ledger = await this.readLedger();
     const out: LoadedBoard[] = [];
     for (const entry of ledger.boards) {
+      // Ledger entries are files on disk; never let one point
+      // outside boards/ (path traversal via a crafted ledger).
+      if (!/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(entry.file)) continue;
       const board = await this.readJson<Board>(this.uri('boards', entry.file));
-      if (board) out.push({ board, file: entry.file });
+      if (
+        board &&
+        typeof board.letter === 'string' &&
+        typeof board.title === 'string' &&
+        typeof board.mermaid === 'string' &&
+        Array.isArray(board.elements) &&
+        Array.isArray(board.history)
+      ) {
+        out.push({ board, file: entry.file });
+      }
     }
     return out;
   }
@@ -160,7 +173,9 @@ export class BoardStore {
       'requests',
       name.replace(/\.json$/, '.result.json'),
     );
-    const req = await this.readJson<BoardRequest>(reqUri);
+    const raw = await this.readJson<unknown>(reqUri);
+    const shapeError = validateRequestShape(raw);
+    const req = raw as BoardRequest;
     const finish = async (result: Record<string, unknown>) => {
       await this.writeJson(resultUri, result);
       try {
@@ -169,8 +184,8 @@ export class BoardStore {
         // already gone
       }
     };
-    if (!req || (req.action !== 'create' && req.action !== 'update')) {
-      await finish({ ok: false, error: 'invalid request' });
+    if (shapeError) {
+      await finish({ ok: false, error: shapeError });
       return;
     }
     const now = new Date().toISOString();

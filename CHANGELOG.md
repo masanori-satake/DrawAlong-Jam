@@ -1,5 +1,156 @@
 # Changelog
 
+## [1.1.1] - 2026-12-08
+
+### English
+
+- Hardening before publication: request files are shape-checked
+  (types and size caps) and rejected when malformed instead of
+  being saved; ledger entries cannot point outside the boards
+  folder; shared Markdown cannot break out of its code fence or
+  heading through a crafted title or diagram.
+
+### 日本語
+
+- 公開前の堅牢化です。リクエストファイルの形（型とサイズ上限）を
+  検査し、不正なものは保存せずに拒否します。台帳の項目がボード
+  フォルダの外を指すことはできません。共有Markdownも、細工した
+  タイトルや図でコードフェンスや見出しを抜け出せません。
+
+## [1.1.0] - 2026-12-08
+
+### English
+
+- New diagram kind: architecture (`architecture-beta`), for a
+  whole-project overview — groups for the big parts, services
+  inside them. Six kinds in total. IDs go into service labels
+  when sharing with IDs.
+
+### 日本語
+
+- 図の種類にアーキテクチャ図（`architecture-beta`）を追加しました。
+  プロジェクト全体の俯瞰用で、大きなまとまりをグループ、中の部品を
+  サービスとして描きます。これで6種類です。IDを含めて共有すると、
+  サービスのラベルにIDが入ります。
+
+## [1.0.8] - 2026-12-08
+
+### English
+
+- Fit now fits the whole diagram in both directions, not only the
+  width. A tall flowchart no longer looks the same as 100%.
+
+### 日本語
+
+- 「全体表示」が横だけでなく縦も含めて全体が見えるよう直しました。
+  縦長の図で「100%」と同じ見え方になることはありません。
+
+## [1.0.7] - 2026-12-08
+
+### English
+
+- The panel is split into the diagram area and the element ID list,
+  each scrolling on its own. Drag the divider between them to
+  change the split.
+
+### 日本語
+
+- パネルを、図の領域とID列挙の領域に分け、それぞれ独立に
+  スクロールするようにしました。境目をドラッグすると高さの
+  配分を変えられます。
+
+## [1.0.6] - 2026-12-08
+
+### English
+
+- With "Include IDs" on, IDs now appear inside the diagram labels
+  themselves (flowchart, class, sequence, state), not only as
+  comment lines and the list below. ER entities keep the list.
+- Button labels shortened: Copy (Mermaid) / Copy (Markdown) /
+  Open Markdown (single) / Open Markdown (all).
+
+### 日本語
+
+- 「IDを含める」を入れると、図の中のラベル自体にIDが入るよう
+  なりました（フローチャート・クラス図・シーケンス図・状態遷移図）。
+  コメント行と下の列挙だけではなくなります。ER図は列挙のままです。
+- ボタンのラベルを短くしました: コピー(Mermaid)／コピー(Markdown)／
+  Markdownを開く(単一)／Markdownを開く(統合)。
+- 日本語の表現を「板」から「ボード」に統一しました。
+
+## [1.0.5] - 2026-12-08
+
+### English
+
+- Rename (✎) and delete (×) now sit on each board tab itself, so it
+  is clear which board they act on. The separate Rename/Delete
+  buttons under the diagram are gone. Deleting still asks first.
+
+### 日本語
+
+- 名前変更（✎）と削除（×）を板のタブ自体に付けました。どの板に
+  効くのかが一目で分かります。図の下にあった「名前変更」「削除」
+  ボタンは無くしました。削除のときは今までどおり確認が出ます。
+
+## [1.0.4] - 2026-12-08
+
+### English
+
+- The bundled Skill now tells the agent to use flowchart node shapes
+  (rhombus for decisions, hexagon for loop preparation, stadium for
+  start/end and exception exits, double border for subroutine calls)
+  instead of drawing every step as a rectangle.
+
+### 日本語
+
+- 同梱スキルに、フローチャートの図形の使い分けを明記しました。
+  判断はひし形、ループの準備は六角形、開始・終了と例外の出口は
+  角丸、サブルーチン呼び出しは二重枠です。全部を四角形で描かない
+  ようエージェントに指示します。
+
+## [1.0.3] - 2026-12-08
+
+### English
+
+- Zooming no longer redraws the whole panel or re-renders the
+  diagram; only the SVG size and badge positions change, so there
+  is no flicker.
+
+### 日本語
+
+- 拡大・縮小でパネル全体を再描画しないよう直しました。図の大きさと
+  バッジの位置だけが変わるので、チラつきません。
+
+## [1.0.2] - 2026-12-08
+
+### English
+
+- ID badges now sit on the element itself. Edge paths carry both
+  endpoint ids and come first in the SVG, so badges were landing on
+  the incoming arrow instead of the called element.
+
+### 日本語
+
+- IDバッジが要素そのものに付くよう直しました。矢印の線にも両端の
+  IDが含まれ、SVG内では線が先に現れるため、バッジが呼び出された
+  側ではなく矢印に付いていました。
+
+## [1.0.1] - 2026-12-08
+
+### English
+
+- Large diagrams now draw at natural size in a scrolling stage
+  instead of shrinking to fit the panel. Drag to pan, Ctrl+wheel or
+  the −/＋ buttons to zoom, 100% for natural size, Fit for the whole
+  board.
+
+### 日本語
+
+- 大きな図がパネル幅に縮んで読めなくなる問題を直しました。図は
+  等倍で描かれ、枠の中でスクロールできます。ドラッグで移動、
+  Ctrl＋ホイールや −/＋ ボタンで拡大・縮小、100% で等倍、
+  「全体表示」で板全体に合わせます。
+
 ## [1.0.0] - 2026-12-08
 
 ### English

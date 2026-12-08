@@ -106,7 +106,7 @@ export class BoardsPanel implements vscode.WebviewViewProvider {
       case 'rename': {
         if (!loaded) break;
         const title = await vscode.window.showInputBox({
-          prompt: ja() ? '板の名前' : 'Board name',
+          prompt: ja() ? 'ボードの名前' : 'Board name',
           value: loaded.board.title,
         });
         if (title !== undefined && title.trim()) {
@@ -120,7 +120,7 @@ export class BoardsPanel implements vscode.WebviewViewProvider {
         const del = ja() ? '削除する' : 'Delete';
         const pick = await vscode.window.showWarningMessage(
           ja()
-            ? `板 ${loaded.board.letter}「${loaded.board.title}」を削除しますか？`
+            ? `ボード ${loaded.board.letter}「${loaded.board.title}」を削除しますか？`
             : `Delete board ${loaded.board.letter} "${loaded.board.title}"?`,
           { modal: true },
           del,
@@ -164,18 +164,27 @@ export class BoardsPanel implements vscode.WebviewViewProvider {
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'nonce-${nonce}'; img-src data:;">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <style>
-  body { font-family: var(--vscode-font-family); color: var(--vscode-foreground); padding: 8px; }
+  body { font-family: var(--vscode-font-family); color: var(--vscode-foreground); padding: 8px; margin: 0; box-sizing: border-box; height: 100vh; }
+  #app { display: flex; flex-direction: column; height: 100%; }
+  .top { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+  .divider { height: 7px; margin: 2px 0; cursor: ns-resize; border-top: 1px solid var(--vscode-panel-border); flex: none; }
+  .divider:hover { border-top-color: var(--vscode-focusBorder); }
+  .listwrap { overflow: auto; flex: none; }
   .boards { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
-  .boards button { border: 1px solid var(--vscode-button-border, transparent); background: var(--vscode-button-secondaryBackground); color: var(--vscode-button-secondaryForeground); border-radius: 4px; padding: 3px 8px; cursor: pointer; }
-  .boards button.active { background: var(--vscode-button-background); color: var(--vscode-button-foreground); }
+  .boards .tab { display: inline-flex; align-items: center; border: 1px solid var(--vscode-button-border, transparent); background: var(--vscode-button-secondaryBackground); color: var(--vscode-button-secondaryForeground); border-radius: 4px; padding: 1px 2px; }
+  .boards .tab.active { background: var(--vscode-button-background); color: var(--vscode-button-foreground); }
+  .boards .tab button { border: none; background: transparent; color: inherit; cursor: pointer; padding: 2px 4px; }
+  .boards .tab-icon { opacity: 0.75; }
+  .boards .tab-icon:hover { opacity: 1; }
   .toolbar { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin: 8px 0; }
   .toolbar button { border: 1px solid var(--vscode-button-border, transparent); background: var(--vscode-button-secondaryBackground); color: var(--vscode-button-secondaryForeground); border-radius: 4px; padding: 3px 8px; cursor: pointer; }
   .toolbar label { display: inline-flex; gap: 4px; align-items: center; margin-left: auto; }
   h2 { font-size: 1.1em; margin: 4px 0; }
   .desc { opacity: 0.85; white-space: pre-wrap; }
-  .stage { overflow: auto; border: 1px solid var(--vscode-panel-border); border-radius: 6px; padding: 8px; background: var(--vscode-editor-background); }
-  .canvas { position: relative; transform-origin: 0 0; display: inline-block; }
-  .badge { position: absolute; transform: translate(-50%, -130%); background: #7A2E6D; color: #fff; border-radius: 8px; padding: 0 6px; font-size: 11px; line-height: 16px; pointer-events: none; white-space: nowrap; }
+  .stage { overflow: auto; flex: 1; min-height: 80px; border: 1px solid var(--vscode-panel-border); border-radius: 6px; padding: 8px; background: var(--vscode-editor-background); cursor: grab; }
+  .stage:active { cursor: grabbing; }
+  .canvas { position: relative; display: inline-block; }
+  .badge { position: absolute; transform: translate(-50%, -50%); background: #7A2E6D; color: #fff; border-radius: 8px; padding: 0 6px; font-size: 11px; line-height: 16px; pointer-events: none; white-space: nowrap; }
   .error { color: var(--vscode-errorForeground); white-space: pre-wrap; margin: 6px 0; }
   .elements { margin: 8px 0; padding-left: 0; list-style: none; }
   .elements li { margin: 2px 0; }

@@ -22,7 +22,7 @@ instructions faster than words alone.
 
 ## Diagram kinds
 
-Five kinds are supported. Pick the one that fits the talk:
+Six kinds are supported. Pick the one that fits the talk:
 
 | diagramType | Mermaid starts with | Elements are |
 |---|---|---|
@@ -31,6 +31,30 @@ Five kinds are supported. Pick the one that fits the talk:
 | `state` | `stateDiagram-v2` | states |
 | `er` | `erDiagram` | entities (tables) |
 | `flowchart` | `flowchart TD` | nodes |
+| `architecture` | `architecture-beta` | services (and groups) |
+
+For a whole-project overview, prefer `architecture`: groups for
+the big parts, services inside them, edges between services. It
+reads as a component diagram.
+
+### Flowchart shapes
+
+Do not draw every flowchart node as a plain rectangle. Use Mermaid
+node shapes so the kind of step is visible at a glance:
+
+| Step kind | Mermaid | Shape |
+|---|---|---|
+| Start / end | `A(["開始"])` | stadium |
+| Process | `A["処理"]` | rectangle |
+| Decision / branch | `A{"条件?"}` | rhombus |
+| Loop preparation | `A{{"各サイズでループ"}}` | hexagon |
+| Subroutine call | `A[["関数を呼ぶ"]]` | double-bordered rectangle |
+| Input / output | `A[/"読み込む"/]` | parallelogram |
+| Exception / error exit | `A(["失敗で終了"])` | stadium, labelled as the exit it is |
+
+Label decision edges with the condition outcome (`-->|はい|`,
+`-->|例外|`), so loops and exception paths read as paths, not just
+lines.
 
 ## How to draw or update a board
 

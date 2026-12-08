@@ -11,6 +11,7 @@ import {
   pushHistory,
   restoreHistory,
   validateRequest,
+  validateRequestShape,
 } from '../src/core';
 
 test('board letters go A..Z, AA..ZZ, then back to A', () => {
@@ -128,6 +129,27 @@ test('copy text with IDs lists them as comments', () => {
   const text = mermaidCopyText(sampleBoard(), true);
   assert.ok(text.includes('%% [B1] User'));
   assert.ok(text.includes('%% [B2] Order'));
+  // IDs also appear in the diagram labels themselves.
+  assert.ok(text.includes('class User["[B1] User"]'));
+  assert.ok(text.includes('class Order["[B2] Order"]'));
+});
+
+test('flowchart IDs go into node labels, not edges', () => {
+  const board: Board = {
+    ...sampleBoard(),
+    diagramType: 'flowchart',
+    mermaid:
+      'flowchart TD\n  A[開始] --> B{条件?}\n  B -->|はい| C{{"ループ"}}',
+    elements: [
+      { id: '[B1]', nodeId: 'A', name: '開始' },
+      { id: '[B2]', nodeId: 'B', name: '条件?' },
+      { id: '[B3]', nodeId: 'C', name: 'ループ' },
+    ],
+  };
+  const text = mermaidCopyText(board, true);
+  assert.ok(text.includes('A["[B1] 開始"]'));
+  assert.ok(text.includes('B{"[B2] 条件?"}'));
+  assert.ok(text.includes('C{{"[B3] ループ"}}'));
 });
 
 test('board markdown with and without IDs', () => {
@@ -157,4 +179,38 @@ test('history is capped and restore is undoable', () => {
   assert.equal(restored.title, board.history[0].title);
   assert.equal(restored.history[0].title, board.title);
   assert.equal(restoreHistory(board, 99), null);
+});
+
+test('request shape validation rejects hostile input', () => {
+  const good = {
+    action: 'create',
+    title: 'T',
+    diagramType: 'flowchart',
+    mermaid: 'flowchart TD\n A[x]',
+    elements: [{ nodeId: 'A', name: 'x' }],
+  };
+  assert.equal(validateRequestShape(good), null);
+  assert.ok(validateRequestShape(null));
+  assert.ok(validateRequestShape({ ...good, title: 42 }));
+  assert.ok(validateRequestShape({ ...good, title: 'x'.repeat(201) }));
+  assert.ok(validateRequestShape({ ...good, diagramType: 'evil' }));
+  assert.ok(validateRequestShape({ ...good, mermaid: 'x'.repeat(100001) }));
+  assert.ok(
+    validateRequestShape({
+      ...good,
+      elements: Array.from({ length: 501 }, () => ({ nodeId: 'A', name: 'x' })),
+    }),
+  );
+  assert.ok(validateRequestShape({ ...good, elements: [{ nodeId: '', name: 'x' }] }));
+});
+
+test('shared markdown cannot break out of its fence or heading', () => {
+  const board = {
+    ...sampleBoard(),
+    title: 'Title\n# Injected',
+    mermaid: 'classDiagram\n```\n# Injected',
+  };
+  const text = boardMarkdown(board, true);
+  assert.ok(text.startsWith('# Title # Injected\n'));
+  assert.equal(text.match(/```/g)?.length, 2);
 });

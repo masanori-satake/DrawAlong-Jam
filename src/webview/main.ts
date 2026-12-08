@@ -25,6 +25,19 @@ let zoom = 1;
 let ja = false;
 let lastGoodSvg = '';
 let renderSeq = 0;
+let currentBoard: BoardInfo | null = null;
+let currentCanvas: HTMLElement | null = null;
+let currentStage: HTMLElement | null = null;
+let listHeight = 180;
+
+/** Zoom without redrawing the panel or re-rendering Mermaid:
+ * only the SVG size and badge positions change. */
+function applyZoom(): void {
+  if (!currentBoard || !currentCanvas) return;
+  sizeSvg(currentCanvas);
+  currentCanvas.querySelectorAll('.badge').forEach((b) => b.remove());
+  placeBadges(currentBoard, currentCanvas);
+}
 
 const t = (en: string, jaText: string) => (ja ? jaText : en);
 
@@ -64,6 +77,7 @@ async function renderDiagram(
     lastGoodSvg = svg;
     canvas.innerHTML = svg;
     errorBox.textContent = '';
+    sizeSvg(canvas);
     placeBadges(board, canvas);
   } catch (err) {
     if (seq !== renderSeq) return;
@@ -77,6 +91,23 @@ async function renderDiagram(
   }
 }
 
+/** Size the SVG at its natural size times zoom, so the stage scrolls
+ * instead of shrinking a large diagram to unreadable. Mermaid sets
+ * max-width:100%, which we override. */
+function sizeSvg(canvas: HTMLElement): void {
+  const svg = canvas.querySelector('svg');
+  if (!svg) return;
+  const vb = svg.viewBox.baseVal;
+  const w = vb && vb.width > 0 ? vb.width : svg.getBoundingClientRect().width;
+  const h =
+    vb && vb.height > 0 ? vb.height : svg.getBoundingClientRect().height;
+  svg.style.maxWidth = 'none';
+  svg.style.width = `${w * zoom}px`;
+  svg.style.height = `${h * zoom}px`;
+  svg.dataset.naturalWidth = String(w);
+  svg.dataset.naturalHeight = String(h);
+}
+
 /** Overlay ID badges on SVG elements whose ids mention the nodeId.
  * Mermaid's id scheme differs per diagram kind, so this is best-effort;
  * the element list below the diagram always carries every ID. */
@@ -85,22 +116,32 @@ function placeBadges(board: BoardInfo, canvas: HTMLElement): void {
   if (!svg) return;
   const canvasRect = canvas.getBoundingClientRect();
   for (const element of board.elements) {
-    const candidates = svg.querySelectorAll<SVGGraphicsElement>(
-      `[id*="${CSS.escape(element.nodeId)}"]`,
-    );
+    // Edge paths also carry both endpoint ids (L_N13_N14_0) and come
+    // before nodes in the DOM, so match node groups first and never
+    // badge an edge.
+    const id = CSS.escape(element.nodeId);
+    const selectors = [
+      `g.node[id*="-${id}-"]`,
+      `g.node[id$="-${id}"]`,
+      `g[id*="-${id}-"]`,
+      `[id="${id}"]`,
+    ];
     let target: SVGGraphicsElement | null = null;
-    for (const c of candidates) {
-      if (c.getBoundingClientRect().width > 0) {
-        target = c;
-        break;
+    for (const selector of selectors) {
+      for (const c of svg.querySelectorAll<SVGGraphicsElement>(selector)) {
+        if (c.getBoundingClientRect().width > 0) {
+          target = c;
+          break;
+        }
       }
+      if (target) break;
     }
     if (!target) continue;
     const r = target.getBoundingClientRect();
     const badge = el('span', element.id);
     badge.className = 'badge';
-    badge.style.left = `${(r.left + r.width / 2 - canvasRect.left) / zoom}px`;
-    badge.style.top = `${(r.top - canvasRect.top) / zoom}px`;
+    badge.style.left = `${r.left + r.width / 2 - canvasRect.left}px`;
+    badge.style.top = `${r.top - canvasRect.top}px`;
     canvas.appendChild(badge);
   }
 }
@@ -115,7 +156,7 @@ function draw(): void {
         'p',
         t(
           'No boards yet. Ask your agent to draw one, for example: "Explain this code, and show me a class diagram."',
-          'まだ板がありません。エージェントに図を頼んでみてください。たとえば「このコードを説明して。クラス図も見せて」。',
+          'まだボードがありません。エージェントに図を頼んでみてください。たとえば「このコードを説明して。クラス図も見せて」。',
         ),
       ),
     );
@@ -126,37 +167,85 @@ function draw(): void {
   }
   const board = boards.find((b) => b.letter === selected) as BoardInfo;
 
+  const top = el('div');
+  top.className = 'top';
+  app.appendChild(top);
+
   const list = el('div');
   list.className = 'boards';
   for (const b of boards) {
+    const tab = el('span');
+    tab.className = 'tab' + (b.letter === selected ? ' active' : '');
+    const rename = button('✎', () =>
+      vscode.postMessage({ type: 'rename', letter: b.letter }),
+    );
+    rename.className = 'tab-icon';
+    rename.title = t(`Rename board ${b.letter}`, `ボード ${b.letter} の名前変更`);
     const btn = button(`${b.letter}: ${b.title}`, () => {
       selected = b.letter;
       zoom = 1;
       draw();
     });
-    if (b.letter === selected) btn.className = 'active';
-    list.appendChild(btn);
+    btn.className = 'tab-label';
+    const close = button('×', () =>
+      vscode.postMessage({ type: 'delete', letter: b.letter }),
+    );
+    close.className = 'tab-icon';
+    close.title = t(`Delete board ${b.letter}`, `ボード ${b.letter} を削除`);
+    tab.appendChild(rename);
+    tab.appendChild(btn);
+    tab.appendChild(close);
+    list.appendChild(tab);
   }
-  app.appendChild(list);
+  top.appendChild(list);
 
-  app.appendChild(el('h2', `${board.letter}: ${board.title}`));
+  top.appendChild(el('h2', `${board.letter}: ${board.title}`));
   if (board.description) {
     const desc = el('p', board.description);
     desc.className = 'desc';
-    app.appendChild(desc);
+    top.appendChild(desc);
   }
 
   const errorBox = el('div');
   errorBox.className = 'error';
-  app.appendChild(errorBox);
+  top.appendChild(errorBox);
 
   const stage = el('div');
   stage.className = 'stage';
   const canvas = el('div');
   canvas.className = 'canvas';
-  canvas.style.transform = `scale(${zoom})`;
   stage.appendChild(canvas);
-  app.appendChild(stage);
+  // Drag to pan; Ctrl+wheel to zoom.
+  stage.addEventListener('pointerdown', (e) => {
+    const startX = e.clientX;
+    const startY = e.clientY;
+    const startLeft = stage.scrollLeft;
+    const startTop = stage.scrollTop;
+    const move = (ev: PointerEvent) => {
+      stage.scrollLeft = startLeft - (ev.clientX - startX);
+      stage.scrollTop = startTop - (ev.clientY - startY);
+    };
+    const up = () => {
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', up);
+    };
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+  });
+  stage.addEventListener(
+    'wheel',
+    (e) => {
+      if (!e.ctrlKey) return;
+      e.preventDefault();
+      zoom = Math.min(4, Math.max(0.1, zoom * (e.deltaY < 0 ? 1.15 : 1 / 1.15)));
+      applyZoom();
+    },
+    { passive: false },
+  );
+  top.appendChild(stage);
+  currentBoard = board;
+  currentCanvas = canvas;
+  currentStage = stage;
   void renderDiagram(board, canvas, errorBox);
 
   const toolbar = el('div');
@@ -164,45 +253,55 @@ function draw(): void {
   const send = (type: string) =>
     vscode.postMessage({ type, letter: board.letter, includeIds });
   toolbar.appendChild(
-    button(t('Copy Mermaid', 'Mermaid をコピー'), () => send('copyMermaid')),
+    button(t('Copy (Mermaid)', 'コピー(Mermaid)'), () => send('copyMermaid')),
   );
   toolbar.appendChild(
-    button(t('Copy Markdown', 'Markdown をコピー'), () =>
+    button(t('Copy (Markdown)', 'コピー(Markdown)'), () =>
       send('copyMarkdown'),
     ),
   );
   toolbar.appendChild(
-    button(t('Open as Markdown', 'Markdown として開く'), () =>
+    button(t('Open Markdown (single)', 'Markdownを開く(単一)'), () =>
       send('openMarkdown'),
     ),
   );
   toolbar.appendChild(
-    button(t('Open all boards', '全部をまとめて開く'), () =>
+    button(t('Open Markdown (all)', 'Markdownを開く(統合)'), () =>
       send('openAll'),
     ),
   );
   toolbar.appendChild(
     button('−', () => {
       zoom = Math.max(0.2, zoom / 1.2);
-      draw();
+      applyZoom();
     }),
   );
   toolbar.appendChild(
     button('＋', () => {
       zoom = Math.min(4, zoom * 1.2);
-      draw();
+      applyZoom();
+    }),
+  );
+  toolbar.appendChild(
+    button('100%', () => {
+      zoom = 1;
+      applyZoom();
     }),
   );
   toolbar.appendChild(
     button(t('Fit', '全体表示'), () => {
       const svg = canvas.querySelector('svg');
-      if (svg) {
-        const w = svg.getBoundingClientRect().width / zoom;
-        zoom = Math.min(1, (stage.clientWidth - 16) / Math.max(w, 1));
-      } else {
-        zoom = 1;
-      }
-      draw();
+      const naturalW = svg ? Number(svg.dataset.naturalWidth) : 0;
+      const naturalH = svg ? Number(svg.dataset.naturalHeight) : 0;
+      zoom =
+        naturalW > 0 && naturalH > 0
+          ? Math.min(
+              1,
+              (stage.clientWidth - 16) / naturalW,
+              (stage.clientHeight - 16) / naturalH,
+            )
+          : 1;
+      applyZoom();
     }),
   );
   const label = el('label');
@@ -217,12 +316,10 @@ function draw(): void {
     document.createTextNode(t('Include IDs', 'ID を含める')),
   );
   toolbar.appendChild(label);
-  app.appendChild(toolbar);
+  top.appendChild(toolbar);
 
   const manage = el('div');
   manage.className = 'toolbar';
-  manage.appendChild(button(t('Rename', '名前変更'), () => send('rename')));
-  manage.appendChild(button(t('Delete', '削除'), () => send('delete')));
   if (board.history.length > 0) {
     const select = el('select');
     board.history.forEach((h, i) => {
@@ -244,9 +341,35 @@ function draw(): void {
       ),
     );
   }
-  app.appendChild(manage);
+  top.appendChild(manage);
+
+  const divider = el('div');
+  divider.className = 'divider';
+  divider.title = t('Drag to resize', 'ドラッグで高さを変更');
+  divider.addEventListener('pointerdown', (e) => {
+    const startY = e.clientY;
+    const startHeight = listHeight;
+    const move = (ev: PointerEvent) => {
+      listHeight = Math.min(
+        window.innerHeight - 200,
+        Math.max(40, startHeight - (ev.clientY - startY)),
+      );
+      const wrap = document.querySelector<HTMLElement>('.listwrap');
+      if (wrap) wrap.style.height = `${listHeight}px`;
+    };
+    const up = () => {
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', up);
+    };
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+  });
+  app.appendChild(divider);
 
   if (board.elements.length > 0) {
+    const wrap = el('div');
+    wrap.className = 'listwrap';
+    wrap.style.height = `${listHeight}px`;
     const ul = el('ul');
     ul.className = 'elements';
     for (const element of board.elements) {
@@ -257,7 +380,8 @@ function draw(): void {
       li.appendChild(document.createTextNode(element.name));
       ul.appendChild(li);
     }
-    app.appendChild(ul);
+    wrap.appendChild(ul);
+    app.appendChild(wrap);
   }
 }
 

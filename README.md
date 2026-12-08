@@ -1,6 +1,6 @@
 # DrawAlong-Jam
 
-[![Version](https://img.shields.io/badge/version-v1.0.0-blue.svg)](package.json)
+[![Version](https://img.shields.io/badge/version-v1.1.1-blue.svg)](package.json)
 [![Visual Studio Marketplace](https://vsmarketplacebadges.dev/version/masanori-satake.drawalong-jam.svg?label=Marketplace&color=blue)](https://marketplace.visualstudio.com/items?itemName=masanori-satake.drawalong-jam)
 [![Open VSX](https://img.shields.io/open-vsx/v/masanori-satake/drawalong-jam?label=Open%20VSX)](https://open-vsx.org/extension/masanori-satake/drawalong-jam)
 [![GitHub release (latest by date)](https://img.shields.io/github/v/release/masanori-satake/DrawAlong-Jam)](https://github.com/masanori-satake/DrawAlong-Jam/releases)
@@ -17,8 +17,6 @@
 **DrawAlong-Jam** gives you and your AI agent a shared whiteboard in VS Code. The agent draws a diagram, and you talk about it by pointing at parts of the picture — with short IDs like `[B3]` instead of long explanations.
 
 Words alone are a slow way to explain code. "The class in the middle, the one that talks to the database…" — and if the agent guesses wrong, you start over. A picture in the middle makes the talk faster: the agent shows a diagram next to its words, and you can say "[B3], tell me more about this one."
-
-Current version: **v1.0.0**
 
 ---
 
@@ -41,7 +39,7 @@ Current version: **v1.0.0**
 <a id="en-key-features"></a>
 ### 💡 Key Features
 
-- **Five kinds of diagrams** — class, sequence, state, ER, and flowchart diagrams, drawn with [Mermaid](https://mermaid.js.org/).
+- **Six kinds of diagrams** — class, sequence, state, ER, flowchart, and architecture diagrams (for a whole-project overview), drawn with [Mermaid](https://mermaid.js.org/).
 - **Many whiteboards** — keep an overview on one board and a closer look on another. The agent can update any board you name.
 - **Short IDs on every element** — each class, step, or table gets an ID like `[B3]`: the board's letter plus a number. Use the ID in chat and the agent knows exactly which part you mean.
 - **IDs stay put** — when the agent redraws a board, parts that stay keep their IDs. New parts get new numbers from the extension, so IDs never collide.
@@ -141,8 +139,6 @@ MIT. See [LICENSE](LICENSE).
 
 言葉だけでコードを説明するのは、思ったより時間がかかります。「真ん中にある、データベースと話しているクラス……」と伝えて、相手が取り違えたら、また最初からです。間に図があると話は速くなります。エージェントは言葉と一緒に図を見せ、あなたは「[B3] をもう少し詳しく教えて」と聞けます。
 
-現在のバージョン: **v1.0.0**
-
 ---
 
 <a id="ja-toc"></a>
@@ -164,14 +160,14 @@ MIT. See [LICENSE](LICENSE).
 <a id="ja-key-features"></a>
 ### 💡 主な機能
 
-- **図は5種類** — クラス図、シーケンス図、状態遷移図、ER 図、フローチャート。[Mermaid](https://mermaid.js.org/) で描きます。
-- **板は複数枚** — 全体図の板と、詳しく見た部分の板を分けられます。エージェントは、指定された板だけを更新します。
-- **要素ごとに短い ID** — クラスや手順、テーブルごとに `[B3]` のような ID が付きます。板の文字と番号の組み合わせです。チャットで ID を使えば、どの部分か一言で伝わります。
-- **ID は変わりません** — エージェントが板を描き直しても、残った要素の ID はそのままです。新しい要素の番号は拡張が払い出すので、ID がぶつかることはありません。
-- **結果を共有できます** — 図を Mermaid や Markdown としてコピーしたり、1枚の板、または全部の板をまとめて Markdown としてタブで開いたりできます。文書の仕上げにつなげやすい形です。
-- **板ごとに履歴** — 描き直すたびに前の版が残るので、戻れます。
-- **スキルを同梱** — エージェントに板の描き方を教えるスキルが1つ入っています。GitHub Copilot と Kiro の両方で使えます。
-- **ローカルだけで完結** — 板はワークスペースの `.drawalong/` フォルダに保存され、git には入りません。外へ送信するものはありません。
+- **図は6種類** — クラス図、シーケンス図、状態遷移図、ER 図、フローチャート、アーキテクチャ図（プロジェクト全体の俯瞰用）。[Mermaid](https://mermaid.js.org/) で描きます。
+- **ボードは複数** — 全体図のボードと、詳しく見た部分のボードを分けられます。エージェントは、指定されたボードだけを更新します。
+- **要素ごとに短い ID** — クラスや手順、テーブルごとに `[B3]` のような ID が付きます。ボードの文字と番号の組み合わせです。チャットで ID を使えば、どの部分か一言で伝わります。
+- **ID は変わりません** — エージェントがボードを描き直しても、残った要素の ID はそのままです。新しい要素の番号は拡張が払い出すので、ID がぶつかることはありません。
+- **結果を共有できます** — 図を Mermaid や Markdown としてコピーしたり、1つのボード、または全部のボードをまとめて Markdown としてタブで開いたりできます。文書の仕上げにつなげやすい形です。
+- **ボードごとに履歴** — 描き直すたびに前の版が残るので、戻れます。
+- **スキルを同梱** — エージェントにボードの描き方を教えるスキルが1つ入っています。GitHub Copilot と Kiro の両方で使えます。
+- **ローカルだけで完結** — ボードはワークスペースの `.drawalong/` フォルダに保存され、git には入りません。外へ送信するものはありません。
 
 ---
 
@@ -188,11 +184,11 @@ Visual Studio Marketplace または Open VSX からインストールするか�
 ### 🚀 使い方
 
 1. 右側のセカンダリサイドバーで DrawAlong パネルを開きます。
-2. チャットでエージェントに頼みます。たとえば「このコードを説明して。クラス図も見せて」。エージェントはスキルを使って板を描きます。
+2. チャットでエージェントに頼みます。たとえば「このコードを説明して。クラス図も見せて」。エージェントはスキルを使ってボードを描きます。
 3. エージェントの言葉と図を並べて読みます。一部について聞きたいときは ID を使います。「[B3] をもう少し詳しく教えて」。
-4. 結果を共有したいときは、コピーボタンを使うか、板を Markdown として開いて文書に仕上げます。
+4. 結果を共有したいときは、コピーボタンを使うか、ボードを Markdown として開いて文書に仕上げます。
 
-板の名前変更と削除は、パネルからあなたが行えます。エージェントは板を作ったり更新したりできますが、削除はしません。板はあなたのものです。
+ボードの名前変更と削除は、パネルからあなたが行えます。エージェントはボードを作ったり更新したりできますが、削除はしません。ボードはあなたのものです。
 
 ---
 
@@ -217,14 +213,14 @@ Visual Studio Marketplace または Open VSX からインストールするか�
 ### 📋 動作環境
 
 - VS Code 1.90 以降。
-- 板を描くには、スキルを使える AI エージェント（GitHub Copilot や Kiro など）。
+- ボードを描くには、スキルを使える AI エージェント（GitHub Copilot や Kiro など）。
 
 ---
 
 <a id="ja-privacy"></a>
 ### 🔒 データの保存とプライバシー
 
-板は、ワークスペースの `.drawalong/` フォルダにファイルとして保存されます。フォルダの中に `.gitignore` があるので、板が git に入ることはありません。この拡張はネットワーク通信をせず、データを集めることもありません。
+ボードは、ワークスペースの `.drawalong/` フォルダにファイルとして保存されます。フォルダの中に `.gitignore` があるので、ボードが git に入ることはありません。この拡張はネットワーク通信をせず、データを集めることもありません。
 
 ---
 
@@ -246,7 +242,7 @@ npm test        # ユニットテストをビルドして実行
 npm run package # .vsix を作る
 ```
 
-板ファイルの形式、ID のルール、スキルのファイル形式は、スキル自体（`skills/drawalong-jam/SKILL.md`）に書いてあります。
+ボードファイルの形式、ID のルール、スキルのファイル形式は、スキル自体（`skills/drawalong-jam/SKILL.md`）に書いてあります。
 
 ---
 
