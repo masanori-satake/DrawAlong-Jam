@@ -1,5 +1,21 @@
 # Changelog
 
+## [1.0.4] - 2026-12-08
+
+### English
+
+- The bundled Skill now tells the agent to use flowchart node shapes
+  (rhombus for decisions, hexagon for loop preparation, stadium for
+  start/end and exception exits, double border for subroutine calls)
+  instead of drawing every step as a rectangle.
+
+### 日本語
+
+- 同梱スキルに、フローチャートの図形の使い分けを明記しました。
+  判断はひし形、ループの準備は六角形、開始・終了と例外の出口は
+  角丸、サブルーチン呼び出しは二重枠です。全部を四角形で描かない
+  ようエージェントに指示します。
+
 ## [1.0.3] - 2026-12-08
 
 ### English
