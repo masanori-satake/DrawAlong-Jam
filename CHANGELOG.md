@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.0.7] - 2026-12-08
+
+### English
+
+- The panel is split into the diagram area and the element ID list,
+  each scrolling on its own. Drag the divider between them to
+  change the split.
+
+### 日本語
+
+- パネルを、図の領域とID列挙の領域に分け、それぞれ独立に
+  スクロールするようにしました。境目をドラッグすると高さの
+  配分を変えられます。
+
 ## [1.0.6] - 2026-12-08
 
 ### English

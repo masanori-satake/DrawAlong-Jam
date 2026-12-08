@@ -28,6 +28,7 @@ let renderSeq = 0;
 let currentBoard: BoardInfo | null = null;
 let currentCanvas: HTMLElement | null = null;
 let currentStage: HTMLElement | null = null;
+let listHeight = 180;
 
 /** Zoom without redrawing the panel or re-rendering Mermaid:
  * only the SVG size and badge positions change. */
@@ -165,6 +166,10 @@ function draw(): void {
   }
   const board = boards.find((b) => b.letter === selected) as BoardInfo;
 
+  const top = el('div');
+  top.className = 'top';
+  app.appendChild(top);
+
   const list = el('div');
   list.className = 'boards';
   for (const b of boards) {
@@ -191,18 +196,18 @@ function draw(): void {
     tab.appendChild(close);
     list.appendChild(tab);
   }
-  app.appendChild(list);
+  top.appendChild(list);
 
-  app.appendChild(el('h2', `${board.letter}: ${board.title}`));
+  top.appendChild(el('h2', `${board.letter}: ${board.title}`));
   if (board.description) {
     const desc = el('p', board.description);
     desc.className = 'desc';
-    app.appendChild(desc);
+    top.appendChild(desc);
   }
 
   const errorBox = el('div');
   errorBox.className = 'error';
-  app.appendChild(errorBox);
+  top.appendChild(errorBox);
 
   const stage = el('div');
   stage.className = 'stage';
@@ -236,7 +241,7 @@ function draw(): void {
     },
     { passive: false },
   );
-  app.appendChild(stage);
+  top.appendChild(stage);
   currentBoard = board;
   currentCanvas = canvas;
   currentStage = stage;
@@ -305,7 +310,7 @@ function draw(): void {
     document.createTextNode(t('Include IDs', 'ID を含める')),
   );
   toolbar.appendChild(label);
-  app.appendChild(toolbar);
+  top.appendChild(toolbar);
 
   const manage = el('div');
   manage.className = 'toolbar';
@@ -330,9 +335,35 @@ function draw(): void {
       ),
     );
   }
-  app.appendChild(manage);
+  top.appendChild(manage);
+
+  const divider = el('div');
+  divider.className = 'divider';
+  divider.title = t('Drag to resize', 'ドラッグで高さを変更');
+  divider.addEventListener('pointerdown', (e) => {
+    const startY = e.clientY;
+    const startHeight = listHeight;
+    const move = (ev: PointerEvent) => {
+      listHeight = Math.min(
+        window.innerHeight - 200,
+        Math.max(40, startHeight - (ev.clientY - startY)),
+      );
+      const wrap = document.querySelector<HTMLElement>('.listwrap');
+      if (wrap) wrap.style.height = `${listHeight}px`;
+    };
+    const up = () => {
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', up);
+    };
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+  });
+  app.appendChild(divider);
 
   if (board.elements.length > 0) {
+    const wrap = el('div');
+    wrap.className = 'listwrap';
+    wrap.style.height = `${listHeight}px`;
     const ul = el('ul');
     ul.className = 'elements';
     for (const element of board.elements) {
@@ -343,7 +374,8 @@ function draw(): void {
       li.appendChild(document.createTextNode(element.name));
       ul.appendChild(li);
     }
-    app.appendChild(ul);
+    wrap.appendChild(ul);
+    app.appendChild(wrap);
   }
 }
 
