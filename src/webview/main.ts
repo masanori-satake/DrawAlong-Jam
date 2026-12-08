@@ -25,6 +25,18 @@ let zoom = 1;
 let ja = false;
 let lastGoodSvg = '';
 let renderSeq = 0;
+let currentBoard: BoardInfo | null = null;
+let currentCanvas: HTMLElement | null = null;
+let currentStage: HTMLElement | null = null;
+
+/** Zoom without redrawing the panel or re-rendering Mermaid:
+ * only the SVG size and badge positions change. */
+function applyZoom(): void {
+  if (!currentBoard || !currentCanvas) return;
+  sizeSvg(currentCanvas);
+  currentCanvas.querySelectorAll('.badge').forEach((b) => b.remove());
+  placeBadges(currentBoard, currentCanvas);
+}
 
 const t = (en: string, jaText: string) => (ja ? jaText : en);
 
@@ -205,11 +217,14 @@ function draw(): void {
       if (!e.ctrlKey) return;
       e.preventDefault();
       zoom = Math.min(4, Math.max(0.1, zoom * (e.deltaY < 0 ? 1.15 : 1 / 1.15)));
-      draw();
+      applyZoom();
     },
     { passive: false },
   );
   app.appendChild(stage);
+  currentBoard = board;
+  currentCanvas = canvas;
+  currentStage = stage;
   void renderDiagram(board, canvas, errorBox);
 
   const toolbar = el('div');
@@ -237,19 +252,19 @@ function draw(): void {
   toolbar.appendChild(
     button('−', () => {
       zoom = Math.max(0.2, zoom / 1.2);
-      draw();
+      applyZoom();
     }),
   );
   toolbar.appendChild(
     button('＋', () => {
       zoom = Math.min(4, zoom * 1.2);
-      draw();
+      applyZoom();
     }),
   );
   toolbar.appendChild(
     button('100%', () => {
       zoom = 1;
-      draw();
+      applyZoom();
     }),
   );
   toolbar.appendChild(
@@ -260,7 +275,7 @@ function draw(): void {
         natural > 0
           ? Math.min(1, (stage.clientWidth - 16) / natural)
           : 1;
-      draw();
+      applyZoom();
     }),
   );
   const label = el('label');

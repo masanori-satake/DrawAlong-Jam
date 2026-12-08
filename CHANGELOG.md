@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.0.3] - 2026-12-08
+
+### English
+
+- Zooming no longer redraws the whole panel or re-renders the
+  diagram; only the SVG size and badge positions change, so there
+  is no flicker.
+
+### 日本語
+
+- 拡大・縮小でパネル全体を再描画しないよう直しました。図の大きさと
+  バッジの位置だけが変わるので、チラつきません。
+
 ## [1.0.2] - 2026-12-08
 
 ### English
