@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.1.5] - 2026-12-09
+
+### English
+
+- Added a screenshot of a board in the side panel to the README.
+
+### 日本語
+
+- 右サイドバーのパネルにボードを表示した画面のスクリーンショットをREADMEに追加しました。
+
 ## [1.1.4] - 2026-12-08
 
 ### English

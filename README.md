@@ -1,6 +1,6 @@
 # DrawAlong-Jam
 
-[![Version](https://img.shields.io/badge/version-v1.1.4-blue.svg)](package.json)
+[![Version](https://img.shields.io/badge/version-v1.1.5-blue.svg)](package.json)
 [![Visual Studio Marketplace](https://vsmarketplacebadges.dev/version/masanori-satake.drawalong-jam.svg?label=Marketplace&color=blue)](https://marketplace.visualstudio.com/items?itemName=masanori-satake.drawalong-jam)
 [![Open VSX](https://img.shields.io/open-vsx/v/masanori-satake/drawalong-jam?label=Open%20VSX)](https://open-vsx.org/extension/masanori-satake/drawalong-jam)
 [![GitHub release (latest by date)](https://img.shields.io/github/v/release/masanori-satake/DrawAlong-Jam)](https://github.com/masanori-satake/DrawAlong-Jam/releases)
@@ -17,6 +17,8 @@
 **DrawAlong-Jam** gives you and your AI agent a shared whiteboard in VS Code. The agent draws a diagram, and you talk about it by pointing at parts of the picture — with short IDs like `[B3]` instead of long explanations.
 
 Words alone are a slow way to explain code. "The class in the middle, the one that talks to the database…" — and if the agent guesses wrong, you start over. A picture in the middle makes the talk faster: the agent shows a diagram next to its words, and you can say "[B3], tell me more about this one."
+
+![A board with element IDs in the side panel](images/board-panel.png)
 
 ---
 
@@ -138,6 +140,8 @@ MIT. See [LICENSE](LICENSE).
 **DrawAlong-Jam** は、あなたと AI エージェントが一緒に使うホワイトボードを VS Code に用意します。エージェントが図を描き、あなたは `[B3]` のような短い ID で図の一部を指して話せます。長い説明は要りません。
 
 言葉だけでコードを説明するのは、思ったより時間がかかります。「真ん中にある、データベースと話しているクラス……」と伝えて、相手が取り違えたら、また最初からです。間に図があると話は速くなります。エージェントは言葉と一緒に図を見せ、あなたは「[B3] をもう少し詳しく教えて」と聞けます。
+
+![右サイドバーのパネルに表示された、要素ID付きのボード](images/board-panel.png)
 
 ---
 
