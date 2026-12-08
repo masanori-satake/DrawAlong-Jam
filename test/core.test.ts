@@ -128,6 +128,27 @@ test('copy text with IDs lists them as comments', () => {
   const text = mermaidCopyText(sampleBoard(), true);
   assert.ok(text.includes('%% [B1] User'));
   assert.ok(text.includes('%% [B2] Order'));
+  // IDs also appear in the diagram labels themselves.
+  assert.ok(text.includes('class User["[B1] User"]'));
+  assert.ok(text.includes('class Order["[B2] Order"]'));
+});
+
+test('flowchart IDs go into node labels, not edges', () => {
+  const board: Board = {
+    ...sampleBoard(),
+    diagramType: 'flowchart',
+    mermaid:
+      'flowchart TD\n  A[開始] --> B{条件?}\n  B -->|はい| C{{"ループ"}}',
+    elements: [
+      { id: '[B1]', nodeId: 'A', name: '開始' },
+      { id: '[B2]', nodeId: 'B', name: '条件?' },
+      { id: '[B3]', nodeId: 'C', name: 'ループ' },
+    ],
+  };
+  const text = mermaidCopyText(board, true);
+  assert.ok(text.includes('A["[B1] 開始"]'));
+  assert.ok(text.includes('B{"[B2] 条件?"}'));
+  assert.ok(text.includes('C{{"[B3] ループ"}}'));
 });
 
 test('board markdown with and without IDs', () => {

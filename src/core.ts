@@ -208,9 +208,93 @@ export function restoreHistory(board: Board, index: number): Board | null {
   };
 }
 
+function escapeRegExp(s: string): string {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+/** Put each element ID into its diagram label, so the shared diagram
+ * shows IDs the way the panel badges do. Comment lines alone are
+ * invisible in the rendered diagram. ER entities keep their name as
+ * the label, so they rely on the comment lines and the ID list. */
+function injectIdsIntoLabels(board: BoardSnapshot): string {
+  let src = board.mermaid.trimEnd();
+  for (const e of board.elements) {
+    const node = escapeRegExp(e.nodeId);
+    const tag = `${e.id} `;
+    if (board.diagramType === 'flowchart') {
+      // Node definition: id immediately followed by a shape opener.
+      // Plain id mentions in edges do not match. The label is quoted
+      // on rewrite, because an unquoted [B1] would read as a shape.
+      const shapes: [string, string][] = [
+        ['[[', ']]'],
+        ['{{', '}}'],
+        ['([', '])'],
+        ['[(', ')]'],
+        ['[/', '/]'],
+        ['[\\', '\\]'],
+        ['[', ']'],
+        ['{', '}'],
+        ['(', ')'],
+        ['>', ']'],
+      ];
+      for (const [open, close] of shapes) {
+        const re = new RegExp(
+          `(^|[^\\w-])(${node})${escapeRegExp(open)}("?)([^\\n]*?)\\3${escapeRegExp(close)}`,
+          'm',
+        );
+        if (re.test(src)) {
+          src = src.replace(
+            re,
+            (_m, pre, idPart, _q, label) =>
+              `${pre}${idPart}${open}"${tag}${label}"${close}`,
+          );
+          break;
+        }
+      }
+    } else if (board.diagramType === 'class') {
+      const labelled = new RegExp(
+        `(class\\s+${node}\\s*\\[")`,
+        'm',
+      );
+      if (labelled.test(src)) {
+        src = src.replace(labelled, `$1${tag}`);
+      } else {
+        src = src.replace(
+          new RegExp(`(class\\s+${node})(\\s*\\{|\\s*$)`, 'm'),
+          `$1["${tag}${e.nodeId}"]$2`,
+        );
+      }
+    } else if (board.diagramType === 'sequence') {
+      const withAs = new RegExp(
+        `((?:participant|actor)\\s+${node}\\s+as\\s+)`,
+        'm',
+      );
+      if (withAs.test(src)) {
+        src = src.replace(withAs, `$1${tag}`);
+      } else {
+        src = src.replace(
+          new RegExp(`((?:participant|actor)\\s+${node})(\\s*$)`, 'm'),
+          `$1 as ${tag}${e.name}$2`,
+        );
+      }
+    } else if (board.diagramType === 'state') {
+      const stateAs = new RegExp(`(state\\s+")([^"]*)("\\s+as\\s+${node}\\b)`, 'm');
+      const described = new RegExp(`(^\\s*${node}\\s*:\\s*)`, 'm');
+      if (stateAs.test(src)) {
+        src = src.replace(stateAs, `$1${tag}$2$3`);
+      } else if (described.test(src)) {
+        src = src.replace(described, `$1${tag}`);
+      } else {
+        src += `\n    ${e.nodeId}: ${tag}${e.name}`;
+      }
+    }
+  }
+  return src;
+}
+
 function mermaidWithIds(board: BoardSnapshot): string {
   const lines = board.elements.map((e) => `%% ${e.id} ${e.name}`);
-  return [...lines, board.mermaid.trimEnd()].join('\n');
+  return [...lines, injectIdsIntoLabels(board)].join('\n');
 }
 
 /** Mermaid source wrapped in a fenced code block, for pasting into

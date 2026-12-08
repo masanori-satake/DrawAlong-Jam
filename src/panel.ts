@@ -106,7 +106,7 @@ export class BoardsPanel implements vscode.WebviewViewProvider {
       case 'rename': {
         if (!loaded) break;
         const title = await vscode.window.showInputBox({
-          prompt: ja() ? '板の名前' : 'Board name',
+          prompt: ja() ? 'ボードの名前' : 'Board name',
           value: loaded.board.title,
         });
         if (title !== undefined && title.trim()) {
@@ -120,7 +120,7 @@ export class BoardsPanel implements vscode.WebviewViewProvider {
         const del = ja() ? '削除する' : 'Delete';
         const pick = await vscode.window.showWarningMessage(
           ja()
-            ? `板 ${loaded.board.letter}「${loaded.board.title}」を削除しますか？`
+            ? `ボード ${loaded.board.letter}「${loaded.board.title}」を削除しますか？`
             : `Delete board ${loaded.board.letter} "${loaded.board.title}"?`,
           { modal: true },
           del,

@@ -154,7 +154,7 @@ function draw(): void {
         'p',
         t(
           'No boards yet. Ask your agent to draw one, for example: "Explain this code, and show me a class diagram."',
-          'まだ板がありません。エージェントに図を頼んでみてください。たとえば「このコードを説明して。クラス図も見せて」。',
+          'まだボードがありません。エージェントに図を頼んでみてください。たとえば「このコードを説明して。クラス図も見せて」。',
         ),
       ),
     );
@@ -174,7 +174,7 @@ function draw(): void {
       vscode.postMessage({ type: 'rename', letter: b.letter }),
     );
     rename.className = 'tab-icon';
-    rename.title = t(`Rename board ${b.letter}`, `板 ${b.letter} の名前変更`);
+    rename.title = t(`Rename board ${b.letter}`, `ボード ${b.letter} の名前変更`);
     const btn = button(`${b.letter}: ${b.title}`, () => {
       selected = b.letter;
       zoom = 1;
@@ -185,7 +185,7 @@ function draw(): void {
       vscode.postMessage({ type: 'delete', letter: b.letter }),
     );
     close.className = 'tab-icon';
-    close.title = t(`Delete board ${b.letter}`, `板 ${b.letter} を削除`);
+    close.title = t(`Delete board ${b.letter}`, `ボード ${b.letter} を削除`);
     tab.appendChild(rename);
     tab.appendChild(btn);
     tab.appendChild(close);
@@ -247,20 +247,20 @@ function draw(): void {
   const send = (type: string) =>
     vscode.postMessage({ type, letter: board.letter, includeIds });
   toolbar.appendChild(
-    button(t('Copy Mermaid', 'Mermaid をコピー'), () => send('copyMermaid')),
+    button(t('Copy (Mermaid)', 'コピー(Mermaid)'), () => send('copyMermaid')),
   );
   toolbar.appendChild(
-    button(t('Copy Markdown', 'Markdown をコピー'), () =>
+    button(t('Copy', 'コピー'), () =>
       send('copyMarkdown'),
     ),
   );
   toolbar.appendChild(
-    button(t('Open as Markdown', 'Markdown として開く'), () =>
+    button(t('Open Markdown (single)', 'Markdownを開く(単一)'), () =>
       send('openMarkdown'),
     ),
   );
   toolbar.appendChild(
-    button(t('Open all boards', '全部をまとめて開く'), () =>
+    button(t('Open Markdown (all)', 'Markdownを開く(統合)'), () =>
       send('openAll'),
     ),
   );

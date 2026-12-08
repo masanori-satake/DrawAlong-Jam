@@ -157,7 +157,7 @@ export async function ensureSkill(
     const install = ja() ? 'インストールする' : 'Install';
     const pick = await vscode.window.showInformationMessage(
       ja()
-        ? 'DrawAlong-Jam のスキルを個人フォルダに入れますか？ Copilot と Kiro が板を描けるようになります。'
+        ? 'DrawAlong-Jam のスキルを個人フォルダに入れますか？ Copilot と Kiro がボードを描けるようになります。'
         : 'Install the DrawAlong-Jam Skill into your personal folders? Copilot and Kiro will be able to draw boards.',
       install,
       ja() ? '今はしない' : 'Not now',
