@@ -1,0 +1,7 @@
+{
+  "cmd.openPanel": "DrawAlong パネルを開く",
+  "cmd.installSkills": "同梱スキルをインストール（個人フォルダ）",
+  "cmd.updateSkills": "同梱スキルを更新",
+  "cmd.removeSkills": "同梱スキルを削除",
+  "view.boards": "ホワイトボード"
+}

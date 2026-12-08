@@ -1,0 +1,90 @@
+{
+  "name": "drawalong-jam",
+  "displayName": "DrawAlong-Jam",
+  "description": "Draw diagrams with your AI agent on shared whiteboards, and point at elements by short IDs like [B3].",
+  "version": "0.1.0",
+  "publisher": "masanori-satake",
+  "license": "MIT",
+  "icon": "icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/masanori-satake/DrawAlong-Jam.git"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Visualization",
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "drawalong.openPanel",
+        "title": "%cmd.openPanel%",
+        "category": "DrawAlong"
+      },
+      {
+        "command": "drawalong.installSkills",
+        "title": "%cmd.installSkills%",
+        "category": "DrawAlong"
+      },
+      {
+        "command": "drawalong.updateSkills",
+        "title": "%cmd.updateSkills%",
+        "category": "DrawAlong"
+      },
+      {
+        "command": "drawalong.removeSkills",
+        "title": "%cmd.removeSkills%",
+        "category": "DrawAlong"
+      }
+    ],
+    "viewsContainers": {
+      "secondarySidebar": [
+        {
+          "id": "drawalong",
+          "title": "DrawAlong",
+          "icon": "media/panel.svg"
+        }
+      ]
+    },
+    "views": {
+      "drawalong": [
+        {
+          "id": "drawalong.boards",
+          "name": "%view.boards%",
+          "type": "webview"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "vscode:prepublish": "npm run build",
+    "build:test": "node esbuild.mjs --test",
+    "package": "npm run build && npx @vscode/vsce package --no-dependencies",
+    "test": "npm run build:test && node --test dist-test/*.test.js",
+    "typecheck": "tsc --noEmit",
+    "check-types": "tsc --noEmit",
+    "lint": "npm run check-readme-anchors",
+    "compile": "npm run check-version && npm run check-types && npm run lint && npm run build",
+    "check-version": "node scripts/check-version.js",
+    "check-version-bump": "node scripts/check-version.js --check-bump",
+    "update-version": "node scripts/update-version.js",
+    "check-readme-anchors": "node scripts/check-readme-anchors.js"
+  },
+  "dependencies": {
+    "mermaid": "^11.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.90.0",
+    "esbuild": "^0.28.0",
+    "typescript": "^5.3.0"
+  }
+}
