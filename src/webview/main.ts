@@ -168,13 +168,28 @@ function draw(): void {
   const list = el('div');
   list.className = 'boards';
   for (const b of boards) {
+    const tab = el('span');
+    tab.className = 'tab' + (b.letter === selected ? ' active' : '');
+    const rename = button('✎', () =>
+      vscode.postMessage({ type: 'rename', letter: b.letter }),
+    );
+    rename.className = 'tab-icon';
+    rename.title = t(`Rename board ${b.letter}`, `板 ${b.letter} の名前変更`);
     const btn = button(`${b.letter}: ${b.title}`, () => {
       selected = b.letter;
       zoom = 1;
       draw();
     });
-    if (b.letter === selected) btn.className = 'active';
-    list.appendChild(btn);
+    btn.className = 'tab-label';
+    const close = button('×', () =>
+      vscode.postMessage({ type: 'delete', letter: b.letter }),
+    );
+    close.className = 'tab-icon';
+    close.title = t(`Delete board ${b.letter}`, `板 ${b.letter} を削除`);
+    tab.appendChild(rename);
+    tab.appendChild(btn);
+    tab.appendChild(close);
+    list.appendChild(tab);
   }
   app.appendChild(list);
 
@@ -294,8 +309,6 @@ function draw(): void {
 
   const manage = el('div');
   manage.className = 'toolbar';
-  manage.appendChild(button(t('Rename', '名前変更'), () => send('rename')));
-  manage.appendChild(button(t('Delete', '削除'), () => send('delete')));
   if (board.history.length > 0) {
     const select = el('select');
     board.history.forEach((h, i) => {

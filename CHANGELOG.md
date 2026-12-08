@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.0.5] - 2026-12-08
+
+### English
+
+- Rename (✎) and delete (×) now sit on each board tab itself, so it
+  is clear which board they act on. The separate Rename/Delete
+  buttons under the diagram are gone. Deleting still asks first.
+
+### 日本語
+
+- 名前変更（✎）と削除（×）を板のタブ自体に付けました。どの板に
+  効くのかが一目で分かります。図の下にあった「名前変更」「削除」
+  ボタンは無くしました。削除のときは今までどおり確認が出ます。
+
 ## [1.0.4] - 2026-12-08
 
 ### English

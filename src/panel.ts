@@ -166,8 +166,11 @@ export class BoardsPanel implements vscode.WebviewViewProvider {
 <style>
   body { font-family: var(--vscode-font-family); color: var(--vscode-foreground); padding: 8px; }
   .boards { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
-  .boards button { border: 1px solid var(--vscode-button-border, transparent); background: var(--vscode-button-secondaryBackground); color: var(--vscode-button-secondaryForeground); border-radius: 4px; padding: 3px 8px; cursor: pointer; }
-  .boards button.active { background: var(--vscode-button-background); color: var(--vscode-button-foreground); }
+  .boards .tab { display: inline-flex; align-items: center; border: 1px solid var(--vscode-button-border, transparent); background: var(--vscode-button-secondaryBackground); color: var(--vscode-button-secondaryForeground); border-radius: 4px; padding: 1px 2px; }
+  .boards .tab.active { background: var(--vscode-button-background); color: var(--vscode-button-foreground); }
+  .boards .tab button { border: none; background: transparent; color: inherit; cursor: pointer; padding: 2px 4px; }
+  .boards .tab-icon { opacity: 0.75; }
+  .boards .tab-icon:hover { opacity: 1; }
   .toolbar { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin: 8px 0; }
   .toolbar button { border: 1px solid var(--vscode-button-border, transparent); background: var(--vscode-button-secondaryBackground); color: var(--vscode-button-secondaryForeground); border-radius: 4px; padding: 3px 8px; cursor: pointer; }
   .toolbar label { display: inline-flex; gap: 4px; align-items: center; margin-left: auto; }
