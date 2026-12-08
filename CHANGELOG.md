@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.1.4] - 2026-12-08
+
+### English
+
+- Series-consistency pass (part C). The extension icon is now 512×512 (regenerated from `media/icon.svg`, same design and margins), matching the rest of the series. The extension now declares that it supports untrusted workspaces: it runs no workspace code and reads no workspace settings, so it also works in Restricted Mode instead of being disabled there. The version-bump script now inserts new changelog entries in the series-standard form (`### English` followed by `### 日本語`), and that form is documented in `scripts/README.md`. No other behaviour changes.
+
+### 日本語
+
+- シリーズ不統一是正（C群）の一環。拡張機能アイコンを 512×512 にした（`media/icon.svg` から再生成、デザインと余白は同じ）。シリーズの他本とそろう。ワークスペースのコードを実行せず、ワークスペース設定も読まないため、制限モード（Restricted Mode）でも動作する旨を宣言した。これまでは制限モードで無効化されていた。版上げスクリプトが挿入する CHANGELOG の雛形をシリーズ標準形（`### English` → `### 日本語`）にし、その形式を `scripts/README.md` に明記した。その他の動作の変更はない。
+
 ## [1.1.3] - 2026-12-08
 
 ### English
