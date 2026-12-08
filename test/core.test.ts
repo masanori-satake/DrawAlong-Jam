@@ -11,6 +11,7 @@ import {
   pushHistory,
   restoreHistory,
   validateRequest,
+  validateRequestShape,
 } from '../src/core';
 
 test('board letters go A..Z, AA..ZZ, then back to A', () => {
@@ -178,4 +179,38 @@ test('history is capped and restore is undoable', () => {
   assert.equal(restored.title, board.history[0].title);
   assert.equal(restored.history[0].title, board.title);
   assert.equal(restoreHistory(board, 99), null);
+});
+
+test('request shape validation rejects hostile input', () => {
+  const good = {
+    action: 'create',
+    title: 'T',
+    diagramType: 'flowchart',
+    mermaid: 'flowchart TD\n A[x]',
+    elements: [{ nodeId: 'A', name: 'x' }],
+  };
+  assert.equal(validateRequestShape(good), null);
+  assert.ok(validateRequestShape(null));
+  assert.ok(validateRequestShape({ ...good, title: 42 }));
+  assert.ok(validateRequestShape({ ...good, title: 'x'.repeat(201) }));
+  assert.ok(validateRequestShape({ ...good, diagramType: 'evil' }));
+  assert.ok(validateRequestShape({ ...good, mermaid: 'x'.repeat(100001) }));
+  assert.ok(
+    validateRequestShape({
+      ...good,
+      elements: Array.from({ length: 501 }, () => ({ nodeId: 'A', name: 'x' })),
+    }),
+  );
+  assert.ok(validateRequestShape({ ...good, elements: [{ nodeId: '', name: 'x' }] }));
+});
+
+test('shared markdown cannot break out of its fence or heading', () => {
+  const board = {
+    ...sampleBoard(),
+    title: 'Title\n# Injected',
+    mermaid: 'classDiagram\n```\n# Injected',
+  };
+  const text = boardMarkdown(board, true);
+  assert.ok(text.startsWith('# Title # Injected\n'));
+  assert.equal(text.match(/```/g)?.length, 2);
 });

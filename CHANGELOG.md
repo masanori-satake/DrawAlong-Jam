@@ -1,5 +1,22 @@
 # Changelog
 
+## [1.1.1] - 2026-12-08
+
+### English
+
+- Hardening before publication: request files are shape-checked
+  (types and size caps) and rejected when malformed instead of
+  being saved; ledger entries cannot point outside the boards
+  folder; shared Markdown cannot break out of its code fence or
+  heading through a crafted title or diagram.
+
+### 日本語
+
+- 公開前の堅牢化です。リクエストファイルの形（型とサイズ上限）を
+  検査し、不正なものは保存せずに拒否します。台帳の項目がボード
+  フォルダの外を指すことはできません。共有Markdownも、細工した
+  タイトルや図でコードフェンスや見出しを抜け出せません。
+
 ## [1.1.0] - 2026-12-08
 
 ### English

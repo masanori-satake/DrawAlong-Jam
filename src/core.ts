@@ -65,6 +65,68 @@ export interface BoardRequest {
 
 export const HISTORY_LIMIT = 10;
 
+export const LIMITS = {
+  title: 200,
+  description: 2000,
+  mermaid: 100_000,
+  elements: 500,
+  name: 200,
+  nodeId: 200,
+};
+
+/** Shape-check an untrusted request file. Returns an error message,
+ * or null when the request is safe to process. Board titles and
+ * names are rendered with textContent in the panel, so markup in
+ * them is inert; the caps here keep a malformed or hostile request
+ * from bloating board files or hanging the renderer. */
+export function validateRequestShape(req: unknown): string | null {
+  if (!req || typeof req !== 'object') return 'request is not an object';
+  const r = req as Record<string, unknown>;
+  if (r.action !== 'create' && r.action !== 'update') {
+    return 'action must be create or update';
+  }
+  if (r.action === 'update' && typeof r.board !== 'string') {
+    return 'update needs a board letter';
+  }
+  if (typeof r.title !== 'string' || r.title.length > LIMITS.title) {
+    return `title must be a string of at most ${LIMITS.title} characters`;
+  }
+  if (
+    r.description !== undefined &&
+    (typeof r.description !== 'string' ||
+      r.description.length > LIMITS.description)
+  ) {
+    return `description must be a string of at most ${LIMITS.description} characters`;
+  }
+  if (
+    typeof r.diagramType !== 'string' ||
+    !(r.diagramType in DIAGRAM_HEADERS)
+  ) {
+    return 'unknown diagramType';
+  }
+  if (typeof r.mermaid !== 'string' || r.mermaid.length > LIMITS.mermaid) {
+    return `mermaid must be a string of at most ${LIMITS.mermaid} characters`;
+  }
+  if (!Array.isArray(r.elements) || r.elements.length > LIMITS.elements) {
+    return `elements must be an array of at most ${LIMITS.elements}`;
+  }
+  for (const e of r.elements) {
+    if (!e || typeof e !== 'object') return 'element is not an object';
+    const el = e as Record<string, unknown>;
+    if (
+      typeof el.nodeId !== 'string' ||
+      el.nodeId.length === 0 ||
+      el.nodeId.length > LIMITS.nodeId ||
+      typeof el.name !== 'string' ||
+      el.name.length > LIMITS.name ||
+      (el.keepId !== undefined && typeof el.keepId !== 'string')
+    ) {
+      return 'element needs nodeId and name strings within limits';
+    }
+  }
+  return null;
+}
+
 /** Next board letter: A..Z, AA..ZZ, then back to A. Only the last
  * assigned letter is remembered, by design. */
 export function nextBoardLetter(last: string | null): string {
@@ -282,7 +344,7 @@ function injectIdsIntoLabels(board: BoardSnapshot): string {
       } else {
         src = src.replace(
           new RegExp(`((?:participant|actor)\\s+${node})(\\s*$)`, 'm'),
-          `$1 as ${tag}${e.name}$2`,
+          `$1 as ${tag}${e.name.replace(/["\n]/g, ' ')}$2`,
         );
       }
     } else if (board.diagramType === 'state') {
@@ -293,15 +355,17 @@ function injectIdsIntoLabels(board: BoardSnapshot): string {
       } else if (described.test(src)) {
         src = src.replace(described, `$1${tag}`);
       } else {
-        src += `\n    ${e.nodeId}: ${tag}${e.name}`;
+        src += `\n    ${e.nodeId}: ${tag}${e.name.replace(/["\n]/g, ' ')}`;
       }
     }
   }
   return src;
 }
 
+const oneLine = (s: string): string => s.replace(/\s*\n\s*/g, ' ');
+
 function mermaidWithIds(board: BoardSnapshot): string {
-  const lines = board.elements.map((e) => `%% ${e.id} ${e.name}`);
+  const lines = board.elements.map((e) => `%% ${e.id} ${oneLine(e.name)}`);
   return [...lines, injectIdsIntoLabels(board)].join('\n');
 }
 
@@ -311,7 +375,9 @@ export function mermaidCopyText(
   board: BoardSnapshot,
   includeIds: boolean,
 ): string {
-  const src = includeIds ? mermaidWithIds(board) : board.mermaid.trimEnd();
+  const raw = includeIds ? mermaidWithIds(board) : board.mermaid.trimEnd();
+  // A fence inside the source would break out of the code block.
+  const src = raw.replace(/```/g, '`\u200b``');
   return '```mermaid\n' + src + '\n```\n';
 }
 
@@ -323,11 +389,11 @@ export function boardMarkdown(
   headingLevel = 1,
 ): string {
   const h = '#'.repeat(headingLevel);
-  const parts = [`${h} ${board.title}`];
+  const parts = [`${h} ${oneLine(board.title)}`];
   if (board.description.trim()) parts.push(board.description.trim());
   parts.push(mermaidCopyText(board, includeIds).trimEnd());
   if (includeIds && board.elements.length > 0) {
-    const rows = board.elements.map((e) => `- ${e.id} ${e.name}`);
+    const rows = board.elements.map((e) => `- ${e.id} ${oneLine(e.name)}`);
     parts.push(rows.join('\n'));
   }
   return parts.join('\n\n') + '\n';
