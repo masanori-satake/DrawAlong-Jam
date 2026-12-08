@@ -79,7 +79,7 @@
     "check-readme-anchors": "node scripts/check-readme-anchors.js"
   },
   "dependencies": {
-    "mermaid": "^11.0.0"
+    "mermaid": "^12.4.1"
   },
   "devDependencies": {
     "@types/node": "^20.11.0",
