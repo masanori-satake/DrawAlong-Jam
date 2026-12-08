@@ -64,6 +64,7 @@ async function renderDiagram(
     lastGoodSvg = svg;
     canvas.innerHTML = svg;
     errorBox.textContent = '';
+    sizeSvg(canvas);
     placeBadges(board, canvas);
   } catch (err) {
     if (seq !== renderSeq) return;
@@ -75,6 +76,22 @@ async function renderDiagram(
       t('Could not draw this diagram: ', '図を描けませんでした: ') +
       String(err instanceof Error ? err.message : err);
   }
+}
+
+/** Size the SVG at its natural size times zoom, so the stage scrolls
+ * instead of shrinking a large diagram to unreadable. Mermaid sets
+ * max-width:100%, which we override. */
+function sizeSvg(canvas: HTMLElement): void {
+  const svg = canvas.querySelector('svg');
+  if (!svg) return;
+  const vb = svg.viewBox.baseVal;
+  const w = vb && vb.width > 0 ? vb.width : svg.getBoundingClientRect().width;
+  const h =
+    vb && vb.height > 0 ? vb.height : svg.getBoundingClientRect().height;
+  svg.style.maxWidth = 'none';
+  svg.style.width = `${w * zoom}px`;
+  svg.style.height = `${h * zoom}px`;
+  svg.dataset.naturalWidth = String(w);
 }
 
 /** Overlay ID badges on SVG elements whose ids mention the nodeId.
@@ -99,8 +116,8 @@ function placeBadges(board: BoardInfo, canvas: HTMLElement): void {
     const r = target.getBoundingClientRect();
     const badge = el('span', element.id);
     badge.className = 'badge';
-    badge.style.left = `${(r.left + r.width / 2 - canvasRect.left) / zoom}px`;
-    badge.style.top = `${(r.top - canvasRect.top) / zoom}px`;
+    badge.style.left = `${r.left + r.width / 2 - canvasRect.left}px`;
+    badge.style.top = `${r.top - canvasRect.top}px`;
     canvas.appendChild(badge);
   }
 }
@@ -154,8 +171,34 @@ function draw(): void {
   stage.className = 'stage';
   const canvas = el('div');
   canvas.className = 'canvas';
-  canvas.style.transform = `scale(${zoom})`;
   stage.appendChild(canvas);
+  // Drag to pan; Ctrl+wheel to zoom.
+  stage.addEventListener('pointerdown', (e) => {
+    const startX = e.clientX;
+    const startY = e.clientY;
+    const startLeft = stage.scrollLeft;
+    const startTop = stage.scrollTop;
+    const move = (ev: PointerEvent) => {
+      stage.scrollLeft = startLeft - (ev.clientX - startX);
+      stage.scrollTop = startTop - (ev.clientY - startY);
+    };
+    const up = () => {
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', up);
+    };
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+  });
+  stage.addEventListener(
+    'wheel',
+    (e) => {
+      if (!e.ctrlKey) return;
+      e.preventDefault();
+      zoom = Math.min(4, Math.max(0.1, zoom * (e.deltaY < 0 ? 1.15 : 1 / 1.15)));
+      draw();
+    },
+    { passive: false },
+  );
   app.appendChild(stage);
   void renderDiagram(board, canvas, errorBox);
 
@@ -194,14 +237,19 @@ function draw(): void {
     }),
   );
   toolbar.appendChild(
+    button('100%', () => {
+      zoom = 1;
+      draw();
+    }),
+  );
+  toolbar.appendChild(
     button(t('Fit', '全体表示'), () => {
       const svg = canvas.querySelector('svg');
-      if (svg) {
-        const w = svg.getBoundingClientRect().width / zoom;
-        zoom = Math.min(1, (stage.clientWidth - 16) / Math.max(w, 1));
-      } else {
-        zoom = 1;
-      }
+      const natural = svg ? Number(svg.dataset.naturalWidth) : 0;
+      zoom =
+        natural > 0
+          ? Math.min(1, (stage.clientWidth - 16) / natural)
+          : 1;
       draw();
     }),
   );

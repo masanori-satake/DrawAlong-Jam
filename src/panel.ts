@@ -173,8 +173,9 @@ export class BoardsPanel implements vscode.WebviewViewProvider {
   .toolbar label { display: inline-flex; gap: 4px; align-items: center; margin-left: auto; }
   h2 { font-size: 1.1em; margin: 4px 0; }
   .desc { opacity: 0.85; white-space: pre-wrap; }
-  .stage { overflow: auto; border: 1px solid var(--vscode-panel-border); border-radius: 6px; padding: 8px; background: var(--vscode-editor-background); }
-  .canvas { position: relative; transform-origin: 0 0; display: inline-block; }
+  .stage { overflow: auto; max-height: 65vh; border: 1px solid var(--vscode-panel-border); border-radius: 6px; padding: 8px; background: var(--vscode-editor-background); cursor: grab; }
+  .stage:active { cursor: grabbing; }
+  .canvas { position: relative; display: inline-block; }
   .badge { position: absolute; transform: translate(-50%, -130%); background: #7A2E6D; color: #fff; border-radius: 8px; padding: 0 6px; font-size: 11px; line-height: 16px; pointer-events: none; white-space: nowrap; }
   .error { color: var(--vscode-errorForeground); white-space: pre-wrap; margin: 6px 0; }
   .elements { margin: 8px 0; padding-left: 0; list-style: none; }

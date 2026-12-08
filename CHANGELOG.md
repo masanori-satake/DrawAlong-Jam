@@ -1,5 +1,21 @@
 # Changelog
 
+## [1.0.1] - 2026-12-08
+
+### English
+
+- Large diagrams now draw at natural size in a scrolling stage
+  instead of shrinking to fit the panel. Drag to pan, Ctrl+wheel or
+  the −/＋ buttons to zoom, 100% for natural size, Fit for the whole
+  board.
+
+### 日本語
+
+- 大きな図がパネル幅に縮んで読めなくなる問題を直しました。図は
+  等倍で描かれ、枠の中でスクロールできます。ドラッグで移動、
+  Ctrl＋ホイールや −/＋ ボタンで拡大・縮小、100% で等倍、
+  「全体表示」で板全体に合わせます。
+
 ## [1.0.0] - 2026-12-08
 
 ### English
