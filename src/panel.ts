@@ -61,6 +61,10 @@ export class BoardsPanel implements vscode.WebviewViewProvider {
   }
 
   private async onMessage(msg: PanelMessage): Promise<void> {
+    if (msg.type === 'updateSkills') {
+      await vscode.commands.executeCommand('drawalong.updateSkills');
+      return;
+    }
     const store = BoardStore.forWorkspace();
     if (!store) return;
     const boards = await store.listBoards();

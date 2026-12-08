@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.1.2] - 2026-12-08
+
+### English
+
+- The panel now has an "Update skill" button, like the other Jam
+  extensions. It also shows when there are no boards yet.
+
+### 日本語
+
+- パネルに「スキルを更新」ボタンを追加しました。他のJam拡張と
+  同じ形です。ボードがまだ無いときにも表示されます。
+
 ## [1.1.1] - 2026-12-08
 
 ### English
