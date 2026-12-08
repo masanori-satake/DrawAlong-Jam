@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.0.8] - 2026-12-08
+
+### English
+
+- Fit now fits the whole diagram in both directions, not only the
+  width. A tall flowchart no longer looks the same as 100%.
+
+### 日本語
+
+- 「全体表示」が横だけでなく縦も含めて全体が見えるよう直しました。
+  縦長の図で「100%」と同じ見え方になることはありません。
+
 ## [1.0.7] - 2026-12-08
 
 ### English

@@ -105,6 +105,7 @@ function sizeSvg(canvas: HTMLElement): void {
   svg.style.width = `${w * zoom}px`;
   svg.style.height = `${h * zoom}px`;
   svg.dataset.naturalWidth = String(w);
+  svg.dataset.naturalHeight = String(h);
 }
 
 /** Overlay ID badges on SVG elements whose ids mention the nodeId.
@@ -290,10 +291,15 @@ function draw(): void {
   toolbar.appendChild(
     button(t('Fit', '全体表示'), () => {
       const svg = canvas.querySelector('svg');
-      const natural = svg ? Number(svg.dataset.naturalWidth) : 0;
+      const naturalW = svg ? Number(svg.dataset.naturalWidth) : 0;
+      const naturalH = svg ? Number(svg.dataset.naturalHeight) : 0;
       zoom =
-        natural > 0
-          ? Math.min(1, (stage.clientWidth - 16) / natural)
+        naturalW > 0 && naturalH > 0
+          ? Math.min(
+              1,
+              (stage.clientWidth - 16) / naturalW,
+              (stage.clientHeight - 16) / naturalH,
+            )
           : 1;
       applyZoom();
     }),
