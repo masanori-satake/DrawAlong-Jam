@@ -18,8 +18,6 @@
 
 Words alone are a slow way to explain code. "The class in the middle, the one that talks to the database…" — and if the agent guesses wrong, you start over. A picture in the middle makes the talk faster: the agent shows a diagram next to its words, and you can say "[B3], tell me more about this one."
 
-Current version: **v1.1.1**
-
 ---
 
 <a id="en-toc"></a>
@@ -140,8 +138,6 @@ MIT. See [LICENSE](LICENSE).
 **DrawAlong-Jam** は、あなたと AI エージェントが一緒に使うホワイトボードを VS Code に用意します。エージェントが図を描き、あなたは `[B3]` のような短い ID で図の一部を指して話せます。長い説明は要りません。
 
 言葉だけでコードを説明するのは、思ったより時間がかかります。「真ん中にある、データベースと話しているクラス……」と伝えて、相手が取り違えたら、また最初からです。間に図があると話は速くなります。エージェントは言葉と一緒に図を見せ、あなたは「[B3] をもう少し詳しく教えて」と聞けます。
-
-現在のバージョン: **v1.1.1**
 
 ---
 
