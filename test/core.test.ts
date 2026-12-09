@@ -214,3 +214,17 @@ test('shared markdown cannot break out of its fence or heading', () => {
   assert.ok(text.startsWith('# Title # Injected\n'));
   assert.equal(text.match(/```/g)?.length, 2);
 });
+
+test('bundled mermaid is pinned to the verified version', () => {
+  // Mermaid rendering (badge placement, layout) is version-sensitive, so
+  // the dependency is pinned exactly. Bump it only after re-verifying all
+  // six diagram kinds render (class, sequence, state, ER, flowchart,
+  // architecture), then update this expectation.
+  const pkg = JSON.parse(
+    require('node:fs').readFileSync(
+      require('node:path').join(__dirname, '..', 'package.json'),
+      'utf8',
+    ),
+  );
+  assert.equal(pkg.dependencies.mermaid, '12.4.1');
+});

@@ -1,5 +1,30 @@
 # Changelog
 
+## [1.1.7] - 2026-12-10
+
+### English
+
+- The bundled Mermaid is now pinned to exactly 12.4.1 (it was already
+  12.4.1; the range allowed silent minor updates). All six diagram
+  kinds (class, sequence, state, ER, flowchart, architecture) were
+  re-verified to render without hanging or breaking on this version,
+  including the hang fixes for state, flowchart, ER and class
+  diagrams. The new beta `layered` layout was compared and not
+  adopted: for board-sized diagrams it renders at nearly the same
+  size as the default layout. A test now guards the pin so a future
+  Mermaid bump requires re-verification first.
+
+### 日本語
+
+- 同梱Mermaidを12.4.1に固定した（従来も12.4.1だったが、範囲指定のため
+  マイナー更新が黙って入り得た）。6種類の図（クラス、シーケンス、
+  状態遷移、ER、フローチャート、アーキテクチャ）すべてがこの版で
+  固まらず崩れずに描画できることを再確認した。状態遷移・
+  フローチャート・ER・クラス図の描画ハング修正を含む。新しいbetaの
+  `layered`レイアウトは比較のうえ採用しなかった。ボード規模の図では
+  既定レイアウトとほぼ同寸だった。今後のMermaid更新時に再確認を
+  必須とするテストも追加した。
+
 ## [1.1.6] - 2026-12-09
 
 ### English
