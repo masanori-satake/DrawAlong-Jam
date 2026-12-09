@@ -2,7 +2,7 @@
   "name": "drawalong-jam",
   "displayName": "DrawAlong-Jam",
   "description": "%extension.description%",
-  "version": "1.1.6",
+  "version": "1.1.7",
   "publisher": "masanori-satake",
   "license": "MIT",
   "icon": "icon.png",
@@ -96,7 +96,7 @@
     "check-readme-anchors": "node scripts/check-readme-anchors.js"
   },
   "dependencies": {
-    "mermaid": "^12.4.1"
+    "mermaid": "12.4.1"
   },
   "devDependencies": {
     "@types/node": "^20.11.0",
