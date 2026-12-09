@@ -56,6 +56,33 @@ function button(label: string, onClick: () => void): HTMLButtonElement {
   return b;
 }
 
+/** Inline glyphs (currentColor, no external assets). */
+const ICONS = {
+  copy: '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5v-2a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3.5v5A1.5 1.5 0 0 0 4 10h1.5"/></svg>',
+  newFile:
+    '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3.5 1.5h6L13 5v9.5h-9.5z"/><path d="M9.5 1.5V5H13"/><path d="M8 7v5M5.5 9.5h5"/></svg>',
+  package:
+    '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M8 1.5 14 4.5v7L8 14.5 2 11.5v-7z"/><path d="M2 4.5 8 7.5l6-3M8 7.5v7"/></svg>',
+};
+
+/** Symbol button, optionally with a text suffix. The full label stays
+ * as tooltip and accessible name. */
+function iconButton(
+  icon: string,
+  suffix: string,
+  fullLabel: string,
+  onClick: () => void,
+): HTMLButtonElement {
+  const b = el('button');
+  b.className = 'icon-btn';
+  b.innerHTML = icon;
+  if (suffix) b.appendChild(el('span', suffix));
+  b.title = fullLabel;
+  b.setAttribute('aria-label', fullLabel);
+  b.addEventListener('click', onClick);
+  return b;
+}
+
 async function renderDiagram(
   board: BoardInfo,
   canvas: HTMLElement,
@@ -160,6 +187,17 @@ function draw(): void {
         ),
       ),
     );
+    const toolbar = el('div');
+    toolbar.className = 'toolbar';
+    const rightGroup = el('div');
+    rightGroup.className = 'tgroup right';
+    rightGroup.appendChild(
+      iconButton(ICONS.package, '', t('Update skill', 'スキルを更新'), () =>
+        vscode.postMessage({ type: 'updateSkills' }),
+      ),
+    );
+    toolbar.appendChild(rightGroup);
+    app.appendChild(toolbar);
     return;
   }
   if (!selected || !boards.some((b) => b.letter === selected)) {
@@ -252,43 +290,86 @@ function draw(): void {
   toolbar.className = 'toolbar';
   const send = (type: string) =>
     vscode.postMessage({ type, letter: board.letter, includeIds });
-  toolbar.appendChild(
-    button(t('Copy (Mermaid)', 'コピー(Mermaid)'), () => send('copyMermaid')),
-  );
-  toolbar.appendChild(
-    button(t('Copy (Markdown)', 'コピー(Markdown)'), () =>
-      send('copyMarkdown'),
+  // Two groups that never interleave: output actions on the left,
+  // view controls on the right. At narrow widths the right group
+  // wraps as a unit to the next line, staying right-aligned.
+  const leftGroup = el('div');
+  leftGroup.className = 'tgroup';
+  leftGroup.appendChild(
+    iconButton(
+      ICONS.copy,
+      '(Mermaid)',
+      t('Copy (Mermaid)', 'コピー(Mermaid)'),
+      () => send('copyMermaid'),
     ),
   );
-  toolbar.appendChild(
-    button(t('Open Markdown (single)', 'Markdownを開く(単一)'), () =>
-      send('openMarkdown'),
+  leftGroup.appendChild(
+    iconButton(
+      ICONS.copy,
+      '(Markdown)',
+      t('Copy (Markdown)', 'コピー(Markdown)'),
+      () => send('copyMarkdown'),
     ),
   );
-  toolbar.appendChild(
-    button(t('Open Markdown (all)', 'Markdownを開く(統合)'), () =>
-      send('openAll'),
+  leftGroup.appendChild(
+    iconButton(
+      ICONS.newFile,
+      t('(current board)', '(現在のボード)'),
+      t(
+        'Open Markdown (current board)',
+        'Markdownを開く(現在のボード)',
+      ),
+      () => send('openMarkdown'),
     ),
   );
-  toolbar.appendChild(
+  leftGroup.appendChild(
+    iconButton(
+      ICONS.newFile,
+      t('(all boards)', '(全ボード)'),
+      t('Open Markdown (all boards)', 'Markdownを開く(全ボード)'),
+      () => send('openAll'),
+    ),
+  );
+  const label = el('label');
+  const checkbox = el('input');
+  checkbox.type = 'checkbox';
+  checkbox.checked = includeIds;
+  checkbox.addEventListener('change', () => {
+    includeIds = checkbox.checked;
+  });
+  label.appendChild(checkbox);
+  label.appendChild(
+    document.createTextNode(t('Include IDs', 'ID を含める')),
+  );
+  leftGroup.appendChild(label);
+  toolbar.appendChild(leftGroup);
+
+  const rightGroup = el('div');
+  rightGroup.className = 'tgroup right';
+  rightGroup.appendChild(
+    iconButton(ICONS.package, '', t('Update skill', 'スキルを更新'), () =>
+      vscode.postMessage({ type: 'updateSkills' }),
+    ),
+  );
+  rightGroup.appendChild(
     button('−', () => {
       zoom = Math.max(0.2, zoom / 1.2);
       applyZoom();
     }),
   );
-  toolbar.appendChild(
+  rightGroup.appendChild(
     button('＋', () => {
       zoom = Math.min(4, zoom * 1.2);
       applyZoom();
     }),
   );
-  toolbar.appendChild(
+  rightGroup.appendChild(
     button('100%', () => {
       zoom = 1;
       applyZoom();
     }),
   );
-  toolbar.appendChild(
+  rightGroup.appendChild(
     button(t('Fit', '全体表示'), () => {
       const svg = canvas.querySelector('svg');
       const naturalW = svg ? Number(svg.dataset.naturalWidth) : 0;
@@ -304,18 +385,7 @@ function draw(): void {
       applyZoom();
     }),
   );
-  const label = el('label');
-  const checkbox = el('input');
-  checkbox.type = 'checkbox';
-  checkbox.checked = includeIds;
-  checkbox.addEventListener('change', () => {
-    includeIds = checkbox.checked;
-  });
-  label.appendChild(checkbox);
-  label.appendChild(
-    document.createTextNode(t('Include IDs', 'ID を含める')),
-  );
-  toolbar.appendChild(label);
+  toolbar.appendChild(rightGroup);
   top.appendChild(toolbar);
 
   if (board.history.length > 0) {
