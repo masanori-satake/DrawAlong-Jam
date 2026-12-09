@@ -2,7 +2,7 @@
   "name": "drawalong-jam",
   "displayName": "DrawAlong-Jam",
   "description": "%extension.description%",
-  "version": "1.1.5",
+  "version": "1.1.6",
   "publisher": "masanori-satake",
   "license": "MIT",
   "icon": "icon.png",
@@ -76,15 +76,6 @@
           "id": "drawalong.boards",
           "name": "%view.boards%",
           "type": "webview"
-        }
-      ]
-    },
-    "menus": {
-      "view/title": [
-        {
-          "command": "drawalong.updateSkills",
-          "group": "navigation@1",
-          "when": "view == drawalong.boards"
         }
       ]
     }

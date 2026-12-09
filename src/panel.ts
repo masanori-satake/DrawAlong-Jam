@@ -61,6 +61,10 @@ export class BoardsPanel implements vscode.WebviewViewProvider {
   }
 
   private async onMessage(msg: PanelMessage): Promise<void> {
+    if (msg.type === 'updateSkills') {
+      await vscode.commands.executeCommand('drawalong.updateSkills');
+      return;
+    }
     const store = BoardStore.forWorkspace();
     if (!store) return;
     const boards = await store.listBoards();
@@ -176,9 +180,13 @@ export class BoardsPanel implements vscode.WebviewViewProvider {
   .boards .tab button { border: none; background: transparent; color: inherit; cursor: pointer; padding: 2px 4px; }
   .boards .tab-icon { opacity: 0.75; }
   .boards .tab-icon:hover { opacity: 1; }
-  .toolbar { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin: 8px 0; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; margin: 8px 0; }
+  .toolbar .tgroup { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; flex: 0 0 auto; max-width: 100%; }
+  .toolbar .tgroup.right { margin-left: auto; justify-content: flex-end; }
   .toolbar button { border: 1px solid var(--vscode-button-border, transparent); background: var(--vscode-button-secondaryBackground); color: var(--vscode-button-secondaryForeground); border-radius: 4px; padding: 3px 8px; cursor: pointer; }
-  .toolbar label { display: inline-flex; gap: 4px; align-items: center; margin-left: auto; }
+  .toolbar .icon-btn { display: inline-flex; gap: 4px; align-items: center; }
+  .toolbar .icon-btn svg { flex: none; }
+  .toolbar label { display: inline-flex; gap: 4px; align-items: center; }
   h2 { font-size: 1.1em; margin: 4px 0; }
   .desc { opacity: 0.85; white-space: pre-wrap; }
   .stage { overflow: auto; flex: 1; min-height: 80px; border: 1px solid var(--vscode-panel-border); border-radius: 6px; padding: 8px; background: var(--vscode-editor-background); cursor: grab; }

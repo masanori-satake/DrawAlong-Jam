@@ -1,5 +1,31 @@
 # Changelog
 
+## [1.1.6] - 2026-12-09
+
+### English
+
+- Panel toolbar redesigned into two groups that never interleave
+  when wrapping: output actions on the left (copy and open-as-
+  Markdown, now symbol buttons; the open buttons are renamed to
+  "(current board)" / "(all boards)" so the target is explicit,
+  plus the Include IDs checkbox), view controls on the right
+  (zoom and Fit). The skill-update button is now a package symbol
+  at the left end of the right group, replacing the view title-bar
+  button; it is also reachable when no boards exist yet. Symbol
+  buttons keep their full label as tooltip and accessible name.
+
+### 日本語
+
+- パネルのツールバーを、折り返しても混ざらない左右2群に
+  再設計しました。左群は外へ出す操作（コピーと Markdown を
+  開くボタンはシンボル化し、開くボタンの対象は「(現在の
+  ボード)」「(全ボード)」と明示。ID を含めるチェックボックスも
+  左群）、右群は見え方の操作（ズームと全体表示）です。
+  スキル更新は右群の左端にパッケージのシンボルとして置き、
+  ビュータイトルバーのボタンは廃止しました。ボードがまだ
+  無いときも押せます。シンボル化したボタンは元の全文を
+  ツールチップと読み上げ名に残します。
+
 ## [1.1.5] - 2026-12-09
 
 ### English
