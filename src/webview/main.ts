@@ -63,7 +63,21 @@ const ICONS = {
     '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3.5 1.5h6L13 5v9.5h-9.5z"/><path d="M9.5 1.5V5H13"/><path d="M8 7v5M5.5 9.5h5"/></svg>',
   package:
     '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M8 1.5 14 4.5v7L8 14.5 2 11.5v-7z"/><path d="M2 4.5 8 7.5l6-3M8 7.5v7"/></svg>',
+  move: '<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M8 1.5v13M1.5 8h13M8 1.5 5.5 4M8 1.5 10.5 4M8 14.5 5.5 12M8 14.5 10.5 12M1.5 8 4 5.5M1.5 8 4 10.5M14.5 8 12 5.5M14.5 8 12 10.5"/></svg>',
 };
+
+/** Move-location button. The view has no title bar to drag (it is
+ * alone in its container), so this is the in-panel way to relocate
+ * it. Sits at the left end of the right group: used rarely, so
+ * farthest from the editor side. */
+function moveButton(): HTMLButtonElement {
+  return iconButton(
+    ICONS.move,
+    '',
+    t('Move view location', '表示場所を移動'),
+    () => vscode.postMessage({ type: 'moveView' }),
+  );
+}
 
 /** Symbol button, optionally with a text suffix. The full label stays
  * as tooltip and accessible name. */
@@ -191,6 +205,7 @@ function draw(): void {
     toolbar.className = 'toolbar';
     const rightGroup = el('div');
     rightGroup.className = 'tgroup right';
+    rightGroup.appendChild(moveButton());
     rightGroup.appendChild(
       iconButton(ICONS.package, '', t('Update skill', 'スキルを更新'), () =>
         vscode.postMessage({ type: 'updateSkills' }),
@@ -346,6 +361,7 @@ function draw(): void {
 
   const rightGroup = el('div');
   rightGroup.className = 'tgroup right';
+  rightGroup.appendChild(moveButton());
   rightGroup.appendChild(
     iconButton(ICONS.package, '', t('Update skill', 'スキルを更新'), () =>
       vscode.postMessage({ type: 'updateSkills' }),

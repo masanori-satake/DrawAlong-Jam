@@ -1,6 +1,6 @@
 # DrawAlong-Jam
 
-[![Version](https://img.shields.io/badge/version-v1.1.7-blue.svg)](package.json)
+[![Version](https://img.shields.io/badge/version-v1.1.8-blue.svg)](package.json)
 [![Visual Studio Marketplace](https://vsmarketplacebadges.dev/version/masanori-satake.drawalong-jam.svg?label=Marketplace&color=blue)](https://marketplace.visualstudio.com/items?itemName=masanori-satake.drawalong-jam)
 [![Open VSX](https://img.shields.io/open-vsx/v/masanori-satake/drawalong-jam?label=Open%20VSX)](https://open-vsx.org/extension/masanori-satake/drawalong-jam)
 [![GitHub release (latest by date)](https://img.shields.io/github/v/release/masanori-satake/DrawAlong-Jam)](https://github.com/masanori-satake/DrawAlong-Jam/releases)
@@ -71,12 +71,15 @@ The bundled Skill lives in your personal folders: on first run the extension off
 
 You can rename or delete boards from the panel. The agent can create boards and update them, but it never deletes one — the boards are yours.
 
+To move the panel elsewhere — the primary side bar, or the panel area next to the terminal — use the move button at the left end of the toolbar's right group, or run **DrawAlong: Move View Location**. The workbench's own **View: Move View** works too.
+
 ---
 
 <a id="en-commands"></a>
 ### ⌨️ Commands
 
 - **DrawAlong: Open DrawAlong Panel** — show the whiteboard panel.
+- **DrawAlong: Move View Location** — move the panel to another location (primary side bar, panel area, …).
 - **DrawAlong: Install Bundled Skill (Personal Folders)** — install the Skill for Copilot and Kiro.
 - **DrawAlong: Update Bundled Skill** — refresh the installed Skill from this extension.
 - **DrawAlong: Remove Bundled Skill** — remove the installed Skill.
@@ -194,12 +197,15 @@ Visual Studio Marketplace または Open VSX からインストールするか�
 
 ボードの名前変更と削除は、パネルからあなたが行えます。エージェントはボードを作ったり更新したりできますが、削除はしません。ボードはあなたのものです。
 
+パネルの表示場所を移したいとき（プライマリサイドバーや、ターミナルと同じパネル領域など）は、ツールバー右群の左端にある移動ボタンか、**DrawAlong: 表示場所を移動** を使ってください。ワークベンチ標準の **View: Move View** でも移せます。
+
 ---
 
 <a id="ja-commands"></a>
 ### ⌨️ コマンド
 
 - **DrawAlong: DrawAlong パネルを開く** — ホワイトボードのパネルを表示します。
+- **DrawAlong: 表示場所を移動** — パネルを別の場所（プライマリサイドバー、パネル領域など）へ移します。
 - **DrawAlong: 同梱スキルをインストール（個人フォルダ）** — Copilot と Kiro 用にスキルを入れます。
 - **DrawAlong: 同梱スキルを更新** — 入っているスキルをこの拡張の内容に合わせます。
 - **DrawAlong: 同梱スキルを削除** — 入っているスキルを取り除きます。

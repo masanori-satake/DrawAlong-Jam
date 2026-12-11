@@ -2,7 +2,7 @@
   "name": "drawalong-jam",
   "displayName": "DrawAlong-Jam",
   "description": "%extension.description%",
-  "version": "1.1.7",
+  "version": "1.1.8",
   "publisher": "masanori-satake",
   "license": "MIT",
   "icon": "icon.png",
@@ -45,6 +45,12 @@
         "category": "DrawAlong"
       },
       {
+        "command": "drawalong.moveView",
+        "title": "%cmd.moveView%",
+        "category": "DrawAlong",
+        "icon": "$(move)"
+      },
+      {
         "command": "drawalong.installSkills",
         "title": "%cmd.installSkills%",
         "category": "DrawAlong"
@@ -75,7 +81,9 @@
         {
           "id": "drawalong.boards",
           "name": "%view.boards%",
-          "type": "webview"
+          "type": "webview",
+          "icon": "media/panel.svg",
+          "contextualTitle": "DrawAlong"
         }
       ]
     }

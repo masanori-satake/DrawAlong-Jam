@@ -1,6 +1,7 @@
 {
   "extension.description": "AIエージェントと共有ホワイトボードに図を描き、[B3] のような短いIDで要素を指せます。",
   "cmd.openPanel": "DrawAlong パネルを開く",
+  "cmd.moveView": "表示場所を移動",
   "cmd.installSkills": "同梱スキルをインストール（個人フォルダ）",
   "cmd.updateSkills": "同梱スキルを更新",
   "cmd.removeSkills": "同梱スキルを削除",

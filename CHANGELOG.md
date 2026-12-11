@@ -1,5 +1,36 @@
 # Changelog
 
+## [1.1.8] - 2026-12-11
+
+### English
+
+- The panel can now be moved to another location. The view is
+  alone in its container, so the workbench shows no view title bar
+  to drag or right-click — in editors where chat shares the
+  secondary side bar, the panel was stuck next to it. The new
+  **DrawAlong: Move View Location** command (also a move symbol at
+  the left end of the toolbar's right group, reachable with no
+  boards yet) focuses the view and opens the workbench move
+  picker, falling back to the general **View: Move View** picker
+  where that is unavailable. The view now also declares its own
+  icon and contextual title, so it stays recognisable after a
+  move to the primary side bar or the panel area.
+
+### 日本語
+
+- パネルの表示場所を移せるようになりました。ビューがコンテナに
+  1つだけのため、ワークベンチはドラッグや右クリックの起点に
+  なるビューのタイトルバーを表示しません。チャットが
+  セカンダリサイドバーを共有するエディタでは、パネルがその
+  隣から動かせませんでした。新しい **DrawAlong: 表示場所を
+  移動** コマンド（ツールバー右群の左端の移動シンボルからも
+  実行でき、ボードがまだ無いときも押せます）は、ビューに
+  フォーカスしてワークベンチの移動ピッカーを開きます。
+  使えない環境では標準の **View: Move View** ピッカーに
+  落ちます。ビュー自身のアイコンと文脈タイトルも明示した
+  ので、プライマリサイドバーやパネル領域へ移した後も
+  見分けがつきます。
+
 ## [1.1.7] - 2026-12-10
 
 ### English

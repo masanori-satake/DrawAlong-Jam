@@ -6,6 +6,8 @@ import {
   boardMarkdown,
   Board,
   mermaidCopyText,
+  MOVE_VIEW_FALLBACK,
+  MOVE_VIEW_SEQUENCE,
   nextBoardLetter,
   parseElementId,
   pushHistory,
@@ -227,4 +229,35 @@ test('bundled mermaid is pinned to the verified version', () => {
     ),
   );
   assert.equal(pkg.dependencies.mermaid, '12.4.1');
+});
+
+test('move view focuses the boards view, then opens the move picker', () => {
+  // The view is alone in its container and has no title bar to drag,
+  // so relocation goes through the workbench move commands.
+  assert.deepEqual(MOVE_VIEW_SEQUENCE, [
+    'drawalong.boards.focus',
+    'workbench.action.moveFocusedView',
+  ]);
+  assert.equal(MOVE_VIEW_FALLBACK, 'workbench.action.moveView');
+});
+
+test('move view command and view identity are contributed', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const read = (name: string) =>
+    JSON.parse(fs.readFileSync(path.join(__dirname, '..', name), 'utf8'));
+  const pkg = read('package.json');
+  const command = pkg.contributes.commands.find(
+    (c: { command: string }) => c.command === 'drawalong.moveView',
+  );
+  assert.ok(command, 'drawalong.moveView command is contributed');
+  assert.equal(command.title, '%cmd.moveView%');
+  for (const nls of ['package.nls.json', 'package.nls.ja.json']) {
+    assert.ok(read(nls)['cmd.moveView'], `${nls} names the command`);
+  }
+  // After a move, the view carries its own icon and contextual title
+  // so it stays recognisable in the panel or primary side bar.
+  const view = pkg.contributes.views.drawalong[0];
+  assert.equal(view.icon, 'media/panel.svg');
+  assert.equal(view.contextualTitle, 'DrawAlong');
 });
