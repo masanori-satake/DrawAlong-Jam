@@ -67,15 +67,13 @@ export const HISTORY_LIMIT = 10;
 
 /** Moving the panel to another location. The view is the only one in
  * its container, so the workbench shows no view title bar to drag or
- * right-click; the move command focuses the view first, then opens
- * the workbench's move picker for the focused view. If either step
- * is unavailable (some forks), fall back to the general move picker,
- * where the user picks DrawAlong from the list. */
-export const MOVE_VIEW_SEQUENCE = [
-  'drawalong.boards.focus',
-  'workbench.action.moveFocusedView',
-] as const;
-export const MOVE_VIEW_FALLBACK = 'workbench.action.moveView';
+ * right-click. The move command opens the workbench's general move
+ * picker directly, where the user picks "DrawAlong: Whiteboards"
+ * and then the destination. An earlier version focused the view and
+ * used moveFocusedView, but a webview view's focus does not register
+ * as the focused view there — the workbench only reported that no
+ * view was focused, without raising, so no fallback could engage. */
+export const MOVE_VIEW_COMMAND = 'workbench.action.moveView';
 
 export const LIMITS = {
   title: 200,
