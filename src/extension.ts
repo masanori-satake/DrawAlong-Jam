@@ -1,4 +1,5 @@
 import * as vscode from 'vscode';
+import { MOVE_VIEW_FALLBACK, MOVE_VIEW_SEQUENCE } from './core';
 import { BoardsPanel } from './panel';
 import { ensureSkill, installOrUpdateSkill, removeSkill } from './skills';
 import { BoardStore } from './store';
@@ -13,6 +14,15 @@ export function activate(context: vscode.ExtensionContext): void {
     }),
     vscode.commands.registerCommand('drawalong.openPanel', async () => {
       await vscode.commands.executeCommand('drawalong.boards.focus');
+    }),
+    vscode.commands.registerCommand('drawalong.moveView', async () => {
+      try {
+        for (const command of MOVE_VIEW_SEQUENCE) {
+          await vscode.commands.executeCommand(command);
+        }
+      } catch {
+        await vscode.commands.executeCommand(MOVE_VIEW_FALLBACK);
+      }
     }),
     vscode.commands.registerCommand('drawalong.installSkills', () =>
       installOrUpdateSkill(context.extensionUri, version, false),

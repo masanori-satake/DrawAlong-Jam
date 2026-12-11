@@ -65,6 +65,10 @@ export class BoardsPanel implements vscode.WebviewViewProvider {
       await vscode.commands.executeCommand('drawalong.updateSkills');
       return;
     }
+    if (msg.type === 'moveView') {
+      await vscode.commands.executeCommand('drawalong.moveView');
+      return;
+    }
     const store = BoardStore.forWorkspace();
     if (!store) return;
     const boards = await store.listBoards();

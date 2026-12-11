@@ -65,6 +65,18 @@ export interface BoardRequest {
 
 export const HISTORY_LIMIT = 10;
 
+/** Moving the panel to another location. The view is the only one in
+ * its container, so the workbench shows no view title bar to drag or
+ * right-click; the move command focuses the view first, then opens
+ * the workbench's move picker for the focused view. If either step
+ * is unavailable (some forks), fall back to the general move picker,
+ * where the user picks DrawAlong from the list. */
+export const MOVE_VIEW_SEQUENCE = [
+  'drawalong.boards.focus',
+  'workbench.action.moveFocusedView',
+] as const;
+export const MOVE_VIEW_FALLBACK = 'workbench.action.moveView';
+
 export const LIMITS = {
   title: 200,
   description: 2000,
