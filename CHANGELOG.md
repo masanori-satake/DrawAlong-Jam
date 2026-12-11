@@ -1,5 +1,31 @@
 # Changelog
 
+## [1.1.9] - 2026-12-11
+
+### English
+
+- Fixed the move command added in 1.1.8. It focused the view and
+  then asked the workbench to move the focused view, but a webview
+  view's focus does not register that way — on Kiro the workbench
+  only reported that no view was focused, and nothing moved. The
+  command (and the toolbar move button) now opens the general
+  **View: Move View** picker directly: choose "DrawAlong:
+  Whiteboards", then the destination, such as the primary side
+  bar or the bottom panel, to see the diagram next to the chat.
+
+### 日本語
+
+- 1.1.8 で追加した移動コマンドを直しました。ビューに
+  フォーカスしてからフォーカス中のビューの移動を
+  ワークベンチに頼む形でしたが、webview ビューの
+  フォーカスはその判定に乗りません。Kiro では
+  「現在フォーカスされているビューはありません」と表示される
+  だけで、移動できませんでした。コマンド（とツールバーの
+  移動ボタン）は、標準の **View: Move View** ピッカーを
+  直接開くようにしました。「DrawAlong: ホワイトボード」を
+  選び、プライマリサイドバーや下部パネルなどの移動先を
+  指定すると、Chat と並べて図を見られます。
+
 ## [1.1.8] - 2026-12-11
 
 ### English

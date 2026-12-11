@@ -6,8 +6,7 @@ import {
   boardMarkdown,
   Board,
   mermaidCopyText,
-  MOVE_VIEW_FALLBACK,
-  MOVE_VIEW_SEQUENCE,
+  MOVE_VIEW_COMMAND,
   nextBoardLetter,
   parseElementId,
   pushHistory,
@@ -231,14 +230,13 @@ test('bundled mermaid is pinned to the verified version', () => {
   assert.equal(pkg.dependencies.mermaid, '12.4.1');
 });
 
-test('move view focuses the boards view, then opens the move picker', () => {
+test('move view opens the general move picker directly', () => {
   // The view is alone in its container and has no title bar to drag,
-  // so relocation goes through the workbench move commands.
-  assert.deepEqual(MOVE_VIEW_SEQUENCE, [
-    'drawalong.boards.focus',
-    'workbench.action.moveFocusedView',
-  ]);
-  assert.equal(MOVE_VIEW_FALLBACK, 'workbench.action.moveView');
+  // so relocation goes through the workbench move picker. It must be
+  // the general picker, not moveFocusedView: a webview view's focus
+  // does not register as the focused view there, and the workbench
+  // only reports that no view is focused (seen on Kiro with 1.1.8).
+  assert.equal(MOVE_VIEW_COMMAND, 'workbench.action.moveView');
 });
 
 test('move view command and view identity are contributed', () => {
