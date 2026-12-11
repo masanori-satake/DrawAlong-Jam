@@ -71,7 +71,7 @@ The bundled Skill lives in your personal folders: on first run the extension off
 
 You can rename or delete boards from the panel. The agent can create boards and update them, but it never deletes one — the boards are yours.
 
-To move the panel elsewhere — the primary side bar, or the panel area next to the terminal — use the move button at the left end of the toolbar's right group, or run **DrawAlong: Move View Location**. The workbench's own **View: Move View** works too.
+DrawAlong lives in the secondary side bar, so in editors where chat sits in the same place, the two take turns. If you want to see the diagram and the chat at the same time, move DrawAlong to the primary side bar or to the bottom panel (next to the terminal): use the move button at the left end of the toolbar's right group, or run **DrawAlong: Move View Location**, and pick the destination. The workbench's own **View: Move View** works too — look for "DrawAlong: Whiteboards".
 
 ---
 
@@ -197,7 +197,7 @@ Visual Studio Marketplace または Open VSX からインストールするか�
 
 ボードの名前変更と削除は、パネルからあなたが行えます。エージェントはボードを作ったり更新したりできますが、削除はしません。ボードはあなたのものです。
 
-パネルの表示場所を移したいとき（プライマリサイドバーや、ターミナルと同じパネル領域など）は、ツールバー右群の左端にある移動ボタンか、**DrawAlong: 表示場所を移動** を使ってください。ワークベンチ標準の **View: Move View** でも移せます。
+DrawAlong はセカンダリサイドバーに表示されるため、Chat が同じ場所にある環境では、図と Chat が交代で表示されます。Chat と並べて同時に見たい場合は、プライマリサイドバーや下部パネル（ターミナルと同じ位置）へ移してください。ツールバー右群の左端にある移動ボタンか、**DrawAlong: 表示場所を移動** コマンドで移動先を選べます。ワークベンチ標準の **View: Move View** でも移せます（「DrawAlong: ホワイトボード」を探してください）。
 
 ---
 
