@@ -254,6 +254,12 @@ test('move view command and view identity are contributed', () => {
   assert.equal(command.title, '%cmd.moveView%');
   for (const nls of ['package.nls.json', 'package.nls.ja.json']) {
     assert.ok(read(nls)['cmd.moveView'], `${nls} names the command`);
+    // The Move View picker lists and searches the view name, so it
+    // must contain DrawAlong or the view cannot be found there.
+    assert.ok(
+      read(nls)['view.boards'].includes('DrawAlong'),
+      `${nls} view name is findable as DrawAlong`,
+    );
   }
   // After a move, the view carries its own icon and contextual title
   // so it stays recognisable in the panel or primary side bar.

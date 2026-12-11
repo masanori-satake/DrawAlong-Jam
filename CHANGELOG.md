@@ -14,7 +14,10 @@
   picker, falling back to the general **View: Move View** picker
   where that is unavailable. The view now also declares its own
   icon and contextual title, so it stays recognisable after a
-  move to the primary side bar or the panel area.
+  move to the primary side bar or the panel area. The view name
+  is now "DrawAlong: Whiteboards", because the Move View picker
+  lists and searches view names — plain "Whiteboards" could not
+  be found by searching for DrawAlong.
 
 ### 日本語
 
@@ -29,7 +32,10 @@
   使えない環境では標準の **View: Move View** ピッカーに
   落ちます。ビュー自身のアイコンと文脈タイトルも明示した
   ので、プライマリサイドバーやパネル領域へ移した後も
-  見分けがつきます。
+  見分けがつきます。ビュー名も「DrawAlong: ホワイトボード」
+  にしました。移動ピッカーはビュー名を表示・検索するため、
+  「ホワイトボード」だけでは DrawAlong で検索して見つけられ
+  ませんでした。
 
 ## [1.1.7] - 2026-12-10
 

@@ -5,5 +5,5 @@
   "cmd.installSkills": "Install Bundled Skill (Personal Folders)",
   "cmd.updateSkills": "Update Bundled Skill",
   "cmd.removeSkills": "Remove Bundled Skill",
-  "view.boards": "Whiteboards"
+  "view.boards": "DrawAlong: Whiteboards"
 }
