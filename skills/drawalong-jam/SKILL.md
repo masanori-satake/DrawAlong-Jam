@@ -65,34 +65,34 @@ a result file. This keeps IDs unique and stable.
 
 1. Write `.drawalong/requests/<any-name>.json`:
 
-```json
-{
-  "action": "create",
-  "title": "Order flow",
-  "description": "How an order moves through the system.",
-  "diagramType": "class",
-  "mermaid": "classDiagram\n  class User\n  class Order\n  User --> Order",
-  "elements": [
-    { "nodeId": "User", "name": "User" },
-    { "nodeId": "Order", "name": "Order" }
-  ]
-}
-```
+   ```json
+   {
+     "action": "create",
+     "title": "Order flow",
+     "description": "How an order moves through the system.",
+     "diagramType": "class",
+     "mermaid": "classDiagram\n  class User\n  class Order\n  User --> Order",
+     "elements": [
+       { "nodeId": "User", "name": "User" },
+       { "nodeId": "Order", "name": "Order" }
+     ]
+   }
+   ```
 
 2. Wait a moment, then read `.drawalong/requests/<any-name>.result.json`.
    It tells you the board letter and the ID of every element:
 
-```json
-{
-  "ok": true,
-  "board": "B",
-  "elements": [
-    { "id": "[B1]", "nodeId": "User", "name": "User" },
-    { "id": "[B2]", "nodeId": "Order", "name": "Order" }
-  ],
-  "warnings": []
-}
-```
+   ```json
+   {
+     "ok": true,
+     "board": "B",
+     "elements": [
+       { "id": "[B1]", "nodeId": "User", "name": "User" },
+       { "id": "[B2]", "nodeId": "Order", "name": "Order" }
+     ],
+     "warnings": []
+   }
+   ```
 
 3. If `ok` is false, fix the request and write it again. If there are
    warnings, read them: they mean an ID or a node name did not match.
