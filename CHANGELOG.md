@@ -1,5 +1,23 @@
 # Changelog
 
+## [1.1.10] - 2026-12-16
+
+### English
+
+- Tidied the formatting of the numbered steps in the bundled Skill:
+  the example request and result blocks are now indented under their
+  steps, so the procedure reads as a single numbered list. No
+  behaviour change; this also keeps the documentation lint
+  (markdownlint) green after its update.
+
+### 日本語
+
+- 同梱 Skill の手順の書式を整えました。リクエストと結果の
+  例のブロックを各手順の下にインデントし、手順全体が一つの
+  番号付きリストとして読めるようにしました。動作の変更は
+  ありません。あわせて、更新されたドキュメント lint
+  （markdownlint）も通るようになります。
+
 ## [1.1.9] - 2026-12-11
 
 ### English
