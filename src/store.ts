@@ -141,9 +141,11 @@ export class BoardStore {
     return true;
   }
 
-  /** Process every pending agent request; returns how many ran. */
+  /** Process every pending agent request; returns how many ran.
+   * The .drawalong folder is created lazily: only when a request is
+   * actually waiting, so workspaces that never use DrawAlong stay
+   * untouched. */
   async processRequests(): Promise<number> {
-    await this.ensureLayout();
     let names: string[] = [];
     try {
       const entries = await vscode.workspace.fs.readDirectory(
@@ -161,6 +163,8 @@ export class BoardStore {
     } catch {
       return 0;
     }
+    if (names.length === 0) return 0;
+    await this.ensureLayout();
     for (const name of names) {
       await this.processOne(name);
     }

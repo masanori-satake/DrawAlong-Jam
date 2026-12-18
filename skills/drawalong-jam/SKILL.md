@@ -63,7 +63,9 @@ board files directly. Write a request file, and the extension assigns
 the board letter and element IDs, checks the request, and answers with
 a result file. This keeps IDs unique and stable.
 
-1. Write `.drawalong/requests/<any-name>.json`:
+1. Write `.drawalong/requests/<any-name>.json`. The folder is created
+   lazily, so create `.drawalong/requests/` first if it does not
+   exist yet:
 
    ```json
    {
