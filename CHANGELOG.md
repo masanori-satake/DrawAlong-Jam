@@ -1,5 +1,25 @@
 # Changelog
 
+## [1.1.11] - 2026-12-19
+
+### English
+
+- The `.drawalong` folder is now created lazily. Until now it was
+  created in every workspace as soon as the extension activated,
+  even if DrawAlong was never used there. It now appears only when
+  the first request from an agent arrives (or a board is saved).
+  The bundled Skill now says to create `.drawalong/requests/`
+  first if it does not exist yet.
+
+### 日本語
+
+- `.drawalong` フォルダを遅延作成にしました。これまでは拡張の
+  有効化時点で、DrawAlong を使っていないワークスペースにも
+  フォルダが作られていました。これからは、エージェントからの
+  最初の依頼が来た時点（またはボード保存時）にだけ作られます。
+  同梱 Skill には、`.drawalong/requests/` が無ければ作って
+  から書く旨を追記しました。
+
 ## [1.1.10] - 2026-12-16
 
 ### English
