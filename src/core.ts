@@ -189,6 +189,15 @@ export function allocateElements(
   for (const e of previous) {
     if (!prevByNode.has(e.nodeId)) prevByNode.set(e.nodeId, e);
   }
+  // An explicit keepId is a declaration of identity and wins over
+  // automatic inheritance, whatever the order: if an element was
+  // renamed and a new element reuses its old nodeId, the renamed
+  // element keeps its ID and the new one draws a fresh number.
+  const reservedIds = new Set(
+    requested
+      .map((r) => r.keepId)
+      .filter((id): id is string => !!id && prevIds.has(id)),
+  );
   const seenNode = new Set<string>();
   const seenId = new Set<string>();
   let next = startNumber;
@@ -214,7 +223,11 @@ export function allocateElements(
       }
     } else {
       const inherited = prevByNode.get(r.nodeId);
-      if (inherited && !seenId.has(inherited.id)) {
+      if (
+        inherited &&
+        !seenId.has(inherited.id) &&
+        !reservedIds.has(inherited.id)
+      ) {
         id = inherited.id;
         const parsed = parseElementId(id);
         if (parsed) next = Math.max(next, parsed.n + 1);
