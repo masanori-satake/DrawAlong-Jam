@@ -203,7 +203,8 @@ export function allocateElements(
   let next = startNumber;
   const elements: BoardElement[] = [];
   for (const r of requested) {
-    if (seenNode.has(r.nodeId)) {
+    const duplicateNode = seenNode.has(r.nodeId);
+    if (duplicateNode) {
       warnings.push(`duplicate nodeId: ${r.nodeId}`);
     }
     seenNode.add(r.nodeId);
@@ -225,6 +226,7 @@ export function allocateElements(
       const inherited = prevByNode.get(r.nodeId);
       if (
         inherited &&
+        !duplicateNode &&
         !seenId.has(inherited.id) &&
         !reservedIds.has(inherited.id)
       ) {

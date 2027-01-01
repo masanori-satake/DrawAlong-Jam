@@ -122,6 +122,24 @@ test('a repeated nodeId inherits once; the copy draws a fresh number', () => {
     ['[B3]', '[B4]'],
   );
   assert.ok(alloc.warnings.some((w) => w.includes('duplicate nodeId')));
+  // Even when the first copy took a different ID by keepId, the
+  // second copy must not inherit the old ID for that nodeId.
+  const second = allocateElements(
+    'B',
+    4,
+    [
+      { nodeId: 'Order', name: 'Order', keepId: '[B1]' },
+      { nodeId: 'Order', name: 'Order again' },
+    ],
+    [
+      { id: '[B1]', nodeId: 'Legacy', name: 'Legacy' },
+      { id: '[B3]', nodeId: 'Order', name: 'Order' },
+    ],
+  );
+  assert.deepEqual(
+    second.elements.map((e) => e.id),
+    ['[B1]', '[B4]'],
+  );
 });
 
 test('explicit keepId wins over automatic inheritance, any order', () => {
