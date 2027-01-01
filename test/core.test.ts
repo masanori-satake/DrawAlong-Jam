@@ -63,6 +63,67 @@ test('allocation keeps declared IDs and never reuses numbers', () => {
   assert.deepEqual(second.warnings, []);
 });
 
+test('redraw without keepId keeps IDs; only new nodes draw numbers', () => {
+  // Board B already has [B1] User and [B3] Order ([B2] retired), so
+  // the counter stands at 4. The redraw renames Order's label, moves
+  // its connection to the new Payment node, and declares no keepId
+  // at all: existing IDs must survive, and only Payment — the one
+  // nodeId the board has never seen — draws the continuation number.
+  const previous = [
+    { id: '[B1]', nodeId: 'User', name: 'User' },
+    { id: '[B3]', nodeId: 'Order', name: 'Order' },
+  ];
+  const alloc = allocateElements(
+    'B',
+    4,
+    [
+      { nodeId: 'User', name: 'User' },
+      { nodeId: 'Order', name: '注文（改名）' },
+      { nodeId: 'Payment', name: 'Payment' },
+    ],
+    previous,
+  );
+  assert.deepEqual(
+    alloc.elements.map((e) => e.id),
+    ['[B1]', '[B3]', '[B4]'],
+  );
+  assert.equal(alloc.nextNumber, 5);
+  assert.deepEqual(alloc.warnings, []);
+  // The changed connections validate against the same IDs.
+  const warnings = validateRequest(
+    {
+      action: 'update',
+      board: 'B',
+      title: 't',
+      description: '',
+      diagramType: 'class',
+      mermaid:
+        'classDiagram\n  class User\n  class Order\n  class Payment\n  User --> Payment\n  Payment --> Order',
+      elements: alloc.elements.map((e) => ({ nodeId: e.nodeId, name: e.name })),
+    },
+    null,
+    alloc.elements,
+  );
+  assert.deepEqual(warnings, []);
+});
+
+test('a repeated nodeId inherits once; the copy draws a fresh number', () => {
+  const alloc = allocateElements(
+    'B',
+    4,
+    [
+      { nodeId: 'Order', name: 'Order' },
+      { nodeId: 'Order', name: 'Order again' },
+    ],
+    [{ id: '[B3]', nodeId: 'Order', name: 'Order' }],
+  );
+  assert.deepEqual(
+    alloc.elements.map((e) => e.id),
+    ['[B3]', '[B4]'],
+  );
+  assert.ok(alloc.warnings.some((w) => w.includes('duplicate nodeId')));
+});
+
 test('allocation warns on foreign or duplicate keepId', () => {
   const alloc = allocateElements(
     'B',

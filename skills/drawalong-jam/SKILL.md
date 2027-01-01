@@ -131,11 +131,15 @@ Use `"action": "update"` and name the board letter:
 
 Rules for updates:
 
-- An element that stays keeps its ID: pass it as `keepId`. You are the
-  only one who knows which old element each new one is, so this
+- An element that stays keeps its ID. If its `nodeId` is unchanged,
+  the extension recognises it and keeps the ID even without
+  `keepId` — renaming its label or rewiring its connections does
+  not break the ID. Pass `keepId` when the `nodeId` itself changes
+  but the element is the same one; only you know that, so this
   declaration is yours to make.
-- A new element has no `keepId`; the extension gives it a fresh
-  number. Numbers are never reused on a board, so an old ID in the
+- A new element has a `nodeId` the board has never seen and no
+  `keepId`; the extension gives it the next number in sequence.
+  Numbers are never reused on a board, so an old ID in the
   conversation can never silently point at something else.
 - When an element splits, merges, or is renamed, say so in
   `correspondence` (`kind`: `same`, `split`, `merge`, `rename`), so

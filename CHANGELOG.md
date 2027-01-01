@@ -1,5 +1,25 @@
 # Changelog
 
+## [1.1.12] - 2027-01-01
+
+### English
+
+- IDs now survive a redraw even when the agent does not declare
+  `keepId`: an element whose node name was already on the board
+  keeps its ID, so renaming its label or rewiring its connections
+  no longer breaks the ID. Only a genuinely new element draws the
+  next number in sequence. `keepId` is still how the agent says
+  "same element, new node name".
+
+### 日本語
+
+- エージェントが `keepId` を宣言しなくても、描き直しで ID が
+  残るようになりました。ボードに既にあったノード名の要素は
+  ID を引き継ぐので、ラベル変更や接続の付け替えで ID が
+  壊れません。続き番号を払い出すのは本当に新しい要素だけ
+  です。ノード名自体が変わっても同じ要素だという宣言には、
+  これまでどおり `keepId` を使います。
+
 ## [1.1.11] - 2026-12-19
 
 ### English
