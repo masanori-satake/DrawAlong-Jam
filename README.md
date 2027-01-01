@@ -1,6 +1,6 @@
 # DrawAlong-Jam
 
-[![Version](https://img.shields.io/badge/version-v1.1.11-blue.svg)](package.json)
+[![Version](https://img.shields.io/badge/version-v1.1.12-blue.svg)](package.json)
 [![Visual Studio Marketplace](https://vsmarketplacebadges.dev/version/masanori-satake.drawalong-jam.svg?label=Marketplace&color=blue)](https://marketplace.visualstudio.com/items?itemName=masanori-satake.drawalong-jam)
 [![Open VSX](https://img.shields.io/open-vsx/v/masanori-satake/drawalong-jam?label=Open%20VSX)](https://open-vsx.org/extension/masanori-satake/drawalong-jam)
 [![GitHub release (latest by date)](https://img.shields.io/github/v/release/masanori-satake/DrawAlong-Jam)](https://github.com/masanori-satake/DrawAlong-Jam/releases)
@@ -44,7 +44,7 @@ Words alone are a slow way to explain code. "The class in the middle, the one th
 - **Six kinds of diagrams** — class, sequence, state, ER, flowchart, and architecture diagrams (for a whole-project overview), drawn with [Mermaid](https://mermaid.js.org/).
 - **Many whiteboards** — keep an overview on one board and a closer look on another. The agent can update any board you name.
 - **Short IDs on every element** — each class, step, or table gets an ID like `[B3]`: the board's letter plus a number. Use the ID in chat and the agent knows exactly which part you mean.
-- **IDs stay put** — when the agent redraws a board, parts that stay keep their IDs. New parts get new numbers from the extension, so IDs never collide.
+- **IDs stay put** — when the agent redraws a board, parts that stay keep their IDs, even if their label or connections change. Only genuinely new parts draw the next number from the extension, so IDs never collide.
 - **Share the result** — copy a diagram as Mermaid or as Markdown, or open one board — or all of them together — as a Markdown file in a new tab, ready to finish as a document.
 - **History per board** — each redraw keeps the previous version, so you can go back.
 - **A bundled Skill** — one Skill teaches your agent how to draw and update boards. It works with GitHub Copilot and Kiro.
@@ -170,7 +170,7 @@ MIT. See [LICENSE](LICENSE).
 - **図は6種類** — クラス図、シーケンス図、状態遷移図、ER 図、フローチャート、アーキテクチャ図（プロジェクト全体の俯瞰用）。[Mermaid](https://mermaid.js.org/) で描きます。
 - **ボードは複数** — 全体図のボードと、詳しく見た部分のボードを分けられます。エージェントは、指定されたボードだけを更新します。
 - **要素ごとに短い ID** — クラスや手順、テーブルごとに `[B3]` のような ID が付きます。ボードの文字と番号の組み合わせです。チャットで ID を使えば、どの部分か一言で伝わります。
-- **ID は変わりません** — エージェントがボードを描き直しても、残った要素の ID はそのままです。新しい要素の番号は拡張が払い出すので、ID がぶつかることはありません。
+- **ID は変わりません** — エージェントがボードを描き直しても、残った要素の ID はそのままです。ラベルや接続が変わっても壊れません。続き番号を払い出すのは本当に新しい要素だけなので、ID がぶつかることはありません。
 - **結果を共有できます** — 図を Mermaid や Markdown としてコピーしたり、1つのボード、または全部のボードをまとめて Markdown としてタブで開いたりできます。文書の仕上げにつなげやすい形です。
 - **ボードごとに履歴** — 描き直すたびに前の版が残るので、戻れます。
 - **スキルを同梱** — エージェントにボードの描き方を教えるスキルが1つ入っています。GitHub Copilot と Kiro の両方で使えます。

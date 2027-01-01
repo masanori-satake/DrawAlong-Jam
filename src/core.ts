@@ -170,9 +170,13 @@ export interface Allocation {
 }
 
 /** Assign IDs to requested elements. Elements with keepId keep it (the
- * agent declares which old element each one is); the rest draw fresh
- * numbers from the board counter, which only ever grows, so retired
- * numbers are never reused on that board. */
+ * agent declares which old element each one is). Without keepId, an
+ * element whose nodeId was already on the board is the same element
+ * redrawn — a changed label or changed connections do not break its
+ * ID — so it inherits that ID. Only a nodeId the board has never
+ * seen is a new element, and it draws the next number from the board
+ * counter, which only ever grows, so retired numbers are never
+ * reused on that board. */
 export function allocateElements(
   letter: string,
   startNumber: number,
@@ -181,12 +185,26 @@ export function allocateElements(
 ): Allocation {
   const warnings: string[] = [];
   const prevIds = new Set(previous.map((e) => e.id));
+  const prevByNode = new Map<string, BoardElement>();
+  for (const e of previous) {
+    if (!prevByNode.has(e.nodeId)) prevByNode.set(e.nodeId, e);
+  }
+  // An explicit keepId is a declaration of identity and wins over
+  // automatic inheritance, whatever the order: if an element was
+  // renamed and a new element reuses its old nodeId, the renamed
+  // element keeps its ID and the new one draws a fresh number.
+  const reservedIds = new Set(
+    requested
+      .map((r) => r.keepId)
+      .filter((id): id is string => !!id && prevIds.has(id)),
+  );
   const seenNode = new Set<string>();
   const seenId = new Set<string>();
   let next = startNumber;
   const elements: BoardElement[] = [];
   for (const r of requested) {
-    if (seenNode.has(r.nodeId)) {
+    const duplicateNode = seenNode.has(r.nodeId);
+    if (duplicateNode) {
       warnings.push(`duplicate nodeId: ${r.nodeId}`);
     }
     seenNode.add(r.nodeId);
@@ -205,7 +223,19 @@ export function allocateElements(
         next = Math.max(next, parsed.n + 1);
       }
     } else {
-      id = elementId(letter, next++);
+      const inherited = prevByNode.get(r.nodeId);
+      if (
+        inherited &&
+        !duplicateNode &&
+        !seenId.has(inherited.id) &&
+        !reservedIds.has(inherited.id)
+      ) {
+        id = inherited.id;
+        const parsed = parseElementId(id);
+        if (parsed) next = Math.max(next, parsed.n + 1);
+      } else {
+        id = elementId(letter, next++);
+      }
     }
     if (seenId.has(id)) {
       warnings.push(`duplicate element id: ${id}`);
